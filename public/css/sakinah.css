@@ -653,8 +653,16 @@ a { color: inherit; text-decoration: none; }
 .toast i { color: var(--gold-2); font-style: normal; }
 
 /* ============================== RESPONSIVE ============================== */
+.funds.funds-3 { grid-template-columns: repeat(3, 1fr); }
+.sidebar-scrim {
+  display: none; position: fixed; inset: 0; z-index: 68;
+  background: rgba(7, 27, 22, .48); backdrop-filter: blur(2px);
+}
+.sidebar-scrim.open { display: block; }
+
 @media (max-width: 1200px) {
   .funds { grid-template-columns: repeat(2, 1fr); }
+  .funds.funds-3 { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 1080px) {
   .hero, .dash-grid, .login-wrap { grid-template-columns: 1fr; }
@@ -671,11 +679,22 @@ a { color: inherit; text-decoration: none; }
   .main { padding: 10px 16px 40px; }
   .prayer-chip .txt { display: none; }
 }
+@media (max-width: 760px) {
+  .funds.funds-3 { grid-template-columns: 1fr; }
+  .table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
 @media (max-width: 640px) {
   .funds, .grid-2, .grid-3, .pick-grid { grid-template-columns: 1fr; }
   .page-title { font-size: 24px; }
   .search { display: none; }
   .paper { padding: 28px 22px; }
+  .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tab { white-space: nowrap; }
+}
+@media (max-width: 480px) {
+  .prayer-chip { display: none; }
+  .top-right { gap: 7px; }
+  .top-right .btn-primary { padding: 9px 12px; font-size: 12.5px; }
 }
 
 @media print {

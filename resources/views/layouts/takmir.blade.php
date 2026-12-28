@@ -95,6 +95,7 @@
 </head>
 <body>
   <div class="app">
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
     <!-- SIDEBAR SAKINAH UI V2 -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner pattern">
@@ -272,8 +273,18 @@
     (function () {
       const btnMenu = document.getElementById('btnMenu');
       const sidebar = document.getElementById('sidebar');
+      const sidebarScrim = document.getElementById('sidebarScrim');
+      function toggleSidebar(forceClose = false) {
+        if (!sidebar) return;
+        const nextOpen = forceClose ? false : !sidebar.classList.contains('open');
+        sidebar.classList.toggle('open', nextOpen);
+        if (sidebarScrim) sidebarScrim.classList.toggle('open', nextOpen);
+      }
       if (btnMenu && sidebar) {
-        btnMenu.addEventListener('click', () => sidebar.classList.toggle('open'));
+        btnMenu.addEventListener('click', () => toggleSidebar(false));
+      }
+      if (sidebarScrim) {
+        sidebarScrim.addEventListener('click', () => toggleSidebar(true));
       }
 
       const btnTheme = document.getElementById('btnTheme');

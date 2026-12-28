@@ -16,7 +16,7 @@
   </div>
 
   <!-- 3 KPI Cards -->
-  <div class="funds" style="grid-template-columns:repeat(3,1fr);">
+  <div class="funds funds-3">
     <div class="fund">
       <div class="fund-ico" style="background:var(--mint);color:var(--emerald);">🧳</div>
       <div class="fund-name">Sedang Singgah / Menginap</div>
