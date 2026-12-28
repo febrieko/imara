@@ -64,13 +64,15 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   font-family: var(--f-sans);
   background: var(--bg);
   color: var(--text);
   font-size: 14px;
   line-height: 1.5;
+  overflow-x: hidden;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   transition: background .3s, color .3s;
 }
@@ -413,9 +415,10 @@ a { color: inherit; text-decoration: none; }
   background: var(--card); border-radius: var(--r-xl);
   box-shadow: var(--sh-3);
   display: flex; flex-direction: column;
-  transform: translateX(110%); transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  visibility: hidden; pointer-events: none;
+  transform: translateX(110%); transition: transform .35s cubic-bezier(.2,.8,.2,1), visibility .35s;
 }
-.drawer.open { transform: none; }
+.drawer.open { transform: none; visibility: visible; pointer-events: auto; }
 .drawer-head { padding: 22px 24px 16px; border-bottom: 1px solid var(--line); }
 .drawer-body { padding: 20px 24px; overflow-y: auto; flex: 1; }
 .drawer-foot {
@@ -690,6 +693,16 @@ a { color: inherit; text-decoration: none; }
   .paper { padding: 28px 22px; }
   .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .tab { white-space: nowrap; }
+  .drawer {
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    width: auto; border-radius: 22px;
+    transform: translateY(105%);
+  }
+  .drawer-head { padding: 16px 18px 12px; }
+  .drawer-body { padding: 16px 18px; }
+  .drawer-foot { padding: 12px 18px; }
+  .stepper { gap: 4px; }
+  .step { font-size: 10.5px; }
 }
 @media (max-width: 480px) {
   .prayer-chip { display: none; }

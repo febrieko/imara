@@ -79,6 +79,15 @@
       border-radius: var(--r-lg); box-shadow: var(--sh-3);
       z-index: 80; display: none; overflow: hidden;
     }
+    @media (max-width: 640px) {
+      .notif-pop {
+        position: fixed;
+        top: 68px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+      }
+    }
     .notif-pop.open { display: block; animation: rise .2s ease; }
     .notif-head {
       padding: 14px 16px; border-bottom: 1px solid var(--line);
