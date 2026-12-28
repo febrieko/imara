@@ -1,4 +1,4 @@
-const CACHE_NAME = 'imara-pwa-v2';
+const CACHE_NAME = 'imara-pwa-v3';
 const OFFLINE_URL = '/offline.html';
 const PRECACHE_ASSETS = [
   OFFLINE_URL,
@@ -44,9 +44,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Aset statis (CSS, ikon, manifest): Cache-first lalu update di background
+  // CSS: Network-first agar pembaruan desain langsung tampil di HP
+  if (url.pathname.startsWith('/css/')) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+        }
+        return res;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Ikon & manifest: Cache-first
   if (
-    url.pathname.startsWith('/css/') ||
     url.pathname.startsWith('/icons/') ||
     url.pathname === '/manifest.webmanifest'
   ) {
