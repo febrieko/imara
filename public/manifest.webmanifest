@@ -1,0 +1,46 @@
+{
+  "name": "IMARA — Kelola Masjid, Makmurkan Umat",
+  "short_name": "IMARA",
+  "description": "Aplikasi Manajemen Masjid Terpadu berbasis Prinsip Syariat Islam & Arsitektur Multi-Tenant.",
+  "start_url": "/takmir",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b2a22",
+  "theme_color": "#0f5132",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan Musafir 24 Jam",
+      "short_name": "Musafir 24J",
+      "url": "/takmir/musafir",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Donasi Natura",
+      "short_name": "Natura",
+      "url": "/takmir/natura",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Laporan Jumat",
+      "short_name": "Laporan",
+      "url": "/takmir/laporan-jumat",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

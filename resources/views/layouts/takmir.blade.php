@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>@yield('title', 'Dashboard Takmir') — {{ $masjid->nama ?? 'IMARA' }} | IMARA</title>
+  <meta name="theme-color" content="#0f5132" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IMARA" />
+  <link rel="manifest" href="{{ asset('manifest.webmanifest') }}" />
+  <link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -201,6 +207,7 @@
             </div>
           </div>
 
+          <button class="icon-btn" id="btnInstallPwa" type="button" title="Install Aplikasi IMARA di HP / Tablet" style="display:none;">📲</button>
           <button class="icon-btn" id="btnTheme" type="button" title="Ubah Mode Terang / Gelap">🌙</button>
 
           <!-- Ikon Notifikasi sesuai Role User -->
@@ -324,6 +331,27 @@
           if (notifWrap && !notifWrap.contains(e.target)) {
             notifPop.classList.remove('open');
           }
+        });
+      }
+
+      // PWA Registration & Install Prompt
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      }
+      let deferredPrompt = null;
+      const btnInstallPwa = document.getElementById('btnInstallPwa');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (btnInstallPwa) btnInstallPwa.style.display = 'grid';
+      });
+      if (btnInstallPwa) {
+        btnInstallPwa.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          btnInstallPwa.style.display = 'none';
         });
       }
     })();
