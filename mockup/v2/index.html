@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMARA — Kelola Masjid, Makmurkan Umat.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ===================================================================
+         SIDEBAR NAVIGASI (12 HALAMAN LENGKAP)
+         =================================================================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner pattern">
+        <div class="brand">
+          <div class="brand-mark">ف</div>
+          <div>
+            <div class="brand-name">Al-Falah Gadang</div>
+            <div class="brand-sub">IMARA · Kelola Masjid, Makmurkan Umat.</div>
+          </div>
+        </div>
+
+        <div class="nav-label">Keuangan Syariah</div>
+        <div class="nav-item active" data-go="dashboard"><span class="nav-ico">🕌</span> Dashboard Utama</div>
+        <div class="nav-item" data-go="kategori"><span class="nav-ico">🗂️</span> Kategori Pengeluaran</div>
+        <div class="nav-item" data-go="master"><span class="nav-ico">🏛️</span> Data Master Masjid</div>
+        <div class="nav-item" data-go="program"><span class="nav-ico">🌟</span> Program Masjid <span class="nav-count">4</span></div>
+        <div class="nav-item" data-go="laporan"><span class="nav-ico">📜</span> Laporan Jumat</div>
+
+        <div class="nav-label">Layanan &amp; Amanah</div>
+        <div class="nav-item" data-go="mustahik"><span class="nav-ico">🛡️</span> Penerima Manfaat <span class="nav-count gold">3</span></div>
+        <div class="nav-item" data-go="musafir"><span class="nav-ico">🧳</span> Musafir 24 Jam <span class="nav-count">2</span></div>
+        <div class="nav-item" data-go="natura"><span class="nav-ico">🍱</span> Donasi Natura <span class="nav-count">4</span></div>
+
+        <div class="nav-label">Pengaturan &amp; Tampilan</div>
+        <div class="nav-item" data-go="identitas"><span class="nav-ico">🏢</span> Identitas Masjid</div>
+        <div class="nav-item" data-go="akun"><span class="nav-ico">🔐</span> Akun &amp; Peran</div>
+        <div class="nav-item" data-go="tv"><span class="nav-ico">📺</span> Display TV (16:9)</div>
+        <div class="nav-item" data-go="login"><span class="nav-ico">🚪</span> Halaman Login</div>
+
+        <div class="side-foot">
+          <div class="me">
+            <div class="avatar gold">AS</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#fff;">H. Abdullah Syukur</div>
+              <div style="font-size:11px;color:#a9cbbd;">Ketua Takmir · AFG-MLG-01</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================================================================
+         MAIN STAGE
+         =================================================================== -->
+    <main class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="btnMenu" aria-label="Buka Menu">☰</button>
+        <div class="search">
+          <span>🔍</span>
+          <input type="text" id="globalSearch" placeholder="Cari transaksi, mustahik, musafir, atau menu..." />
+          <span class="kbd">Ctrl+K</span>
+        </div>
+
+        <div class="top-right">
+          <div class="prayer-chip">
+            <div class="dot">🕌</div>
+            <div class="txt">
+              <div style="font-size:11px;color:var(--muted);font-weight:700;">Menuju Isya · 19:06</div>
+              <div style="font-size:12.5px;font-weight:800;" class="num" id="topCountdown">-00:42:15</div>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="btnTheme" title="Ubah Mode Terang / Gelap">🌙</button>
+          <button class="icon-btn" onclick="showToast('3 pengajuan mustahik menunggu verifikasi takmir')" title="Notifikasi">
+            🔔<span class="ping"></span>
+          </button>
+          <button class="btn btn-primary" onclick="openWizard()">+ Catat Transaksi</button>
+        </div>
+      </header>
+
+      <!-- =================================================================
+           VIEW 1: DASHBOARD UTAMA
+           ================================================================= -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <div class="hero-main pattern">
+            <div class="arch"></div>
+            <div class="arch two"></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;">
+              <div>
+                <div style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);font-weight:700;">
+                  Ahad, 27 Desember 2026 · 17 Jumadil Akhir 1448 H
+                </div>
+                <h1 class="hero-greet" style="margin-top:6px;">
+                  Assalamu'alaikum, <em>Pengurus Takmir</em>
+                </h1>
+              </div>
+              <div class="hero-arab">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="v num">Rp 197,45 jt</div>
+                <div class="l">Total 4 Buku Kas Terpisah</div>
+              </div>
+              <div class="hero-stat">
+                <div class="v num">142</div>
+                <div class="l">Musafir Singgah Bln Ini</div>
+              </div>
+              <div class="hero-stat">
+                <div class="v num">140 <span style="font-size:14px;font-weight:500;">Porsi</span></div>
+                <div class="l">Donasi Natura Pekan Ini</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prayer-card">
+            <div class="ring-wrap">
+              <div class="ring">
+                <svg width="112" height="112" viewBox="0 0 112 112">
+                  <circle cx="56" cy="56" r="48" fill="none" stroke="var(--line-2)" stroke-width="8"></circle>
+                  <circle cx="56" cy="56" r="48" fill="none" stroke="var(--emerald)" stroke-width="8" stroke-dasharray="301.6" stroke-dashoffset="78" stroke-linecap="round"></circle>
+                </svg>
+                <div class="ring-txt">
+                  <div>
+                    <b class="num" id="dashClock">22:55</b>
+                    <span>WIB · Malang</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="eyebrow">Jadwal Sholat Otomatis</div>
+                <div style="font-family:var(--f-display);font-size:20px;font-weight:600;margin-top:2px;">Masjid Al-Falah</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">Koordinat -8.0112, 112.6317</div>
+                <div style="margin-top:8px;display:flex;gap:6px;">
+                  <span class="badge b-green">● TV Serambi Online</span>
+                </div>
+              </div>
+            </div>
+            <div class="prayer-list">
+              <div class="p-slot"><div class="n">Subuh</div><div class="t num">03:54</div></div>
+              <div class="p-slot"><div class="n">Syuruq</div><div class="t num">05:14</div></div>
+              <div class="p-slot"><div class="n">Dzuhur</div><div class="t num">11:36</div></div>
+              <div class="p-slot"><div class="n">Ashar</div><div class="t num">15:25</div></div>
+              <div class="p-slot"><div class="n">Maghrib</div><div class="t num">17:51</div></div>
+              <div class="p-slot next"><div class="n">Isya</div><div class="t num">19:06</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Kartu Pos Dana Syariat -->
+        <div class="funds">
+          <div class="fund">
+            <svg class="spark" width="66" height="28" viewBox="0 0 66 28"><path d="M2 22 L14 18 L26 20 L38 11 L50 13 L64 4" fill="none" stroke="var(--jade)" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <div class="fund-ico" style="background:var(--mint);color:var(--emerald);">🕌</div>
+            <div class="fund-name">Kas Operasional / Infaq</div>
+            <div class="fund-val num">Rp 42.850.000</div>
+            <div class="fund-foot">
+              <span class="delta up">+12,4% pekan ini</span>
+              <span class="badge b-green">Bebas</span>
+            </div>
+          </div>
+
+          <div class="fund">
+            <svg class="spark" width="66" height="28" viewBox="0 0 66 28"><path d="M2 10 L16 14 L28 9 L42 18 L54 12 L64 15" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <div class="fund-ico" style="background:var(--gold-soft);color:#8a6a14;">🌾</div>
+            <div class="fund-name">Dana Zakat (Maal &amp; Fitrah)</div>
+            <div class="fund-val num">Rp 18.400.000</div>
+            <div class="fund-foot">
+              <span class="delta" style="color:var(--muted);">25 KK tersalurkan</span>
+              <span class="badge b-gold">8 Asnaf</span>
+            </div>
+          </div>
+
+          <div class="fund">
+            <svg class="spark" width="66" height="28" viewBox="0 0 66 28"><path d="M2 24 L18 22 L32 18 L48 12 L64 6" fill="none" stroke="var(--sky)" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <div class="fund-ico" style="background:var(--sky-soft);color:var(--sky);">🏛️</div>
+            <div class="fund-name">Dana Wakaf Produktif</div>
+            <div class="fund-val num">Rp 125.000.000</div>
+            <div class="fund-foot">
+              <span class="delta up">+Rp 5 jt pekan ini</span>
+              <span class="badge b-sky">Pokok Abadi</span>
+            </div>
+          </div>
+
+          <div class="fund">
+            <svg class="spark" width="66" height="28" viewBox="0 0 66 28"><path d="M2 18 L15 15 L30 19 L46 11 L64 8" fill="none" stroke="var(--plum)" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <div class="fund-ico" style="background:var(--plum-soft);color:var(--plum);">🤝</div>
+            <div class="fund-name">Dana Sosial &amp; Yatim</div>
+            <div class="fund-val num">Rp 11.200.000</div>
+            <div class="fund-foot">
+              <span class="delta up">14 yatim binaan</span>
+              <span class="badge b-plum">Tematik</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <!-- Mutasi Terbaru + Grafik -->
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Arus Kas Masuk vs Keluar (Desember)</div>
+                  <div class="card-sub">Perbandingan per minggu di 4 pos dana terpisah</div>
+                </div>
+                <div class="chart-legend">
+                  <span><i style="background:var(--emerald);"></i>Masuk</span>
+                  <span><i style="background:var(--gold);"></i>Keluar</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 560 150" style="width:100%;height:150px;overflow:visible;">
+                <line x1="20" y1="125" x2="540" y2="125" stroke="var(--line)" stroke-width="1"/>
+                <line x1="20" y1="80" x2="540" y2="80" stroke="var(--line-2)" stroke-dasharray="4"/>
+                <line x1="20" y1="35" x2="540" y2="35" stroke="var(--line-2)" stroke-dasharray="4"/>
+                <!-- Pekan 1 -->
+                <rect x="45" y="48" width="28" height="77" rx="7" fill="var(--emerald)"/>
+                <rect x="78" y="82" width="28" height="43" rx="7" fill="var(--gold)"/>
+                <text x="76" y="143" text-anchor="middle" font-size="11" fill="var(--muted)">Pekan 1</text>
+                <!-- Pekan 2 -->
+                <rect x="175" y="34" width="28" height="91" rx="7" fill="var(--emerald)"/>
+                <rect x="208" y="68" width="28" height="57" rx="7" fill="var(--gold)"/>
+                <text x="206" y="143" text-anchor="middle" font-size="11" fill="var(--muted)">Pekan 2</text>
+                <!-- Pekan 3 -->
+                <rect x="305" y="24" width="28" height="101" rx="7" fill="var(--emerald)"/>
+                <rect x="338" y="54" width="28" height="71" rx="7" fill="var(--gold)"/>
+                <text x="336" y="143" text-anchor="middle" font-size="11" fill="var(--muted)">Pekan 3</text>
+                <!-- Pekan 4 -->
+                <rect x="435" y="18" width="28" height="107" rx="7" fill="var(--emerald)"/>
+                <rect x="468" y="75" width="28" height="50" rx="7" fill="var(--gold)"/>
+                <text x="466" y="143" text-anchor="middle" font-size="11" fill="var(--muted)">Pekan 4</text>
+              </svg>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Mutasi Terbaru per Pos Dana</div>
+                  <div class="card-sub">Transaksi terkunci — kesalahan diperbaiki lewat Jurnal Pembalik</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-go="laporan">📄 Laporan Jumat</button>
+              </div>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Pos &amp; Detail</th>
+                    <th>Nominal</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="dashTxBody">
+                  <!-- Rendered by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Aksi Cepat + Timeline 24 Jam -->
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Aksi Cepat Takmir</div>
+              </div>
+              <div class="quick">
+                <button class="quick-btn" onclick="openWizard()">
+                  <span class="q-ico">💸</span>
+                  <b>Catat Kas</b>
+                  <span>Wizard 4 langkah</span>
+                </button>
+                <button class="quick-btn" data-go="musafir">
+                  <span class="q-ico">🪪</span>
+                  <b>Scan Musafir</b>
+                  <span>OCR KTP + Wajah</span>
+                </button>
+                <button class="quick-btn" data-go="natura">
+                  <span class="q-ico">🍱</span>
+                  <b>Donasi Natura</b>
+                  <span>Makanan &amp; Sayur</span>
+                </button>
+                <button class="quick-btn" id="btnToggleLiveDash" onclick="toggleLiveGlobal()">
+                  <span class="q-ico">🔴</span>
+                  <b>Live Kajian</b>
+                  <span id="liveDashText">Sinkron TV &amp; Web</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Aktivitas 24 Jam</div>
+                <span class="badge b-green">Audit Aktif</span>
+              </div>
+              <div class="timeline">
+                <div class="tl-item">
+                  <div class="tl-ico" style="background:var(--mint);color:var(--emerald);">🧳</div>
+                  <div>
+                    <div class="t-main">Check-In Musafir (OCR)</div>
+                    <div class="t-sub">Fajar Nugroho (Sleman) · Istirahat Singkat</div>
+                  </div>
+                  <span class="tl-time">13:15</span>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-ico" style="background:var(--gold-soft);color:#8a6a14;">🍱</div>
+                  <div>
+                    <div class="t-main">Donasi Natura Masuk</div>
+                    <div class="t-sub">15 Kg Sayur &amp; Lauk · Makan Siang Gratis</div>
+                  </div>
+                  <span class="tl-time">10:40</span>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-ico" style="background:var(--sky-soft);color:var(--sky);">⚡</div>
+                  <div>
+                    <div class="t-main">Pembayaran Listrik PLN</div>
+                    <div class="t-sub">IDPEL 512340098821 · Des 2026</div>
+                  </div>
+                  <span class="tl-time">Kemarin</span>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-ico" style="background:var(--plum-soft);color:var(--plum);">🛡️</div>
+                  <div>
+                    <div class="t-main">Penyaluran Zakat 8 Asnaf</div>
+                    <div class="t-sub">25 KK RW 03 (Agregat Hifdzul 'Irdh)</div>
+                  </div>
+                  <span class="tl-time">24 Des</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 2: KATEGORI & JENIS PENGELUARAN
+           ================================================================= -->
+      <section class="view" id="view-kategori">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Pengaturan Pengeluaran</div>
+            <h1 class="page-title">Kategori &amp; Field Detail Dinamis</h1>
+            <p class="page-sub">Ketua Takmir menentukan jenis pengeluaran dan kolom wajib (seperti Nomor Pelanggan &amp; Bulan Tagihan untuk Listrik) sebelum dapat dipilih pada pencatatan kas keluar.</p>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Kategori baru siap ditambahkan di form sebelah kiri')">+ Kategori Baru</button>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Daftar Kategori Aktif</div>
+              <span class="badge b-green">7 Kategori Terkonfigurasi</span>
+            </div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Pos &amp; Jenis</th>
+                  <th>Kategori &amp; Kolom Wajib</th>
+                  <th>Sumber Otomatis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="t-main">Kas Operasional</div><span class="badge b-gray">Utilitas Rutin</span></td>
+                  <td><div class="t-main">Listrik PLN</div><span class="badge b-green">Nomor Pelanggan*</span> <span class="badge b-green">Bulan Tagihan*</span></td>
+                  <td><span class="badge b-gold">Master Utilitas</span></td>
+                </tr>
+                <tr>
+                  <td><div class="t-main">Kas Operasional</div><span class="badge b-gray">Utilitas Rutin</span></td>
+                  <td><div class="t-main">Air PDAM</div><span class="badge b-green">No. Sambungan*</span> <span class="badge b-green">Bulan Tagihan*</span></td>
+                  <td><span class="badge b-gold">Master Utilitas</span></td>
+                </tr>
+                <tr>
+                  <td><div class="t-main">Kas Operasional</div><span class="badge b-gray">SDM &amp; Honor</span></td>
+                  <td><div class="t-main">Honor Marbot 24J</div><span class="badge b-green">Nama Petugas*</span> <span class="badge b-green">Bulan*</span></td>
+                  <td><span class="badge b-gold">Master Pengurus</span></td>
+                </tr>
+                <tr>
+                  <td><div class="t-main">Kas Operasional</div><span class="badge b-gray">Pemeliharaan</span></td>
+                  <td><div class="t-main">Perbaikan Aset</div><span class="badge b-green">Nama Aset*</span> <span class="badge b-gray">No. Nota</span></td>
+                  <td><span class="badge b-gold">Master Aset</span></td>
+                </tr>
+                <tr>
+                  <td><div class="t-main">Dana Zakat</div><span class="badge b-gold">8 Asnaf</span></td>
+                  <td><div class="t-main">Penyaluran Fakir &amp; Miskin</div><span class="badge b-gold">8 Asnaf*</span> <span class="badge b-gold">Penerima*</span></td>
+                  <td><span class="badge b-plum">Data Mustahik</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title">Tambah Skema Kategori</div></div>
+            <div class="field">
+              <label class="label">Pos Dana</label>
+              <select class="input">
+                <option>Kas Operasional / Infaq Umum</option>
+                <option>Dana Zakat (Maal &amp; Fitrah)</option>
+                <option>Dana Sosial &amp; Santunan Yatim</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label">Jenis Pengeluaran</label>
+              <input class="input" value="Utilitas / Tagihan Rutin" />
+            </div>
+            <div class="field">
+              <label class="label">Nama Kategori</label>
+              <input class="input" placeholder="Misal: Internet / WiFi Masjid" />
+            </div>
+            <div class="field">
+              <label class="label">Kolom Detail Wajib</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge b-green">ID Pelanggan (Teks)*</span>
+                <span class="badge b-green">Bulan Tagihan (Bulan)*</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="showToast('Skema kategori berhasil disimpan ke database')">✓ Simpan Kategori &amp; Skema Field</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 3: DATA MASTER MASJID (UTILITAS, PENGURUS FOTO, ASET FOTO)
+           ================================================================= -->
+      <section class="view" id="view-master">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Fondasi Otomatisasi</div>
+            <h1 class="page-title">Data Master Masjid</h1>
+            <p class="page-sub">Data tetap yang otomatis mengisi pilihan di form pengeluaran, lengkap dengan foto pengurus dan foto inventaris barang.</p>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab on" data-mtab="m-pengurus">👥 Pengurus, Marbot &amp; Khatib (6)</button>
+          <button class="tab" data-mtab="m-aset">📦 Aset &amp; Inventaris Barang (4)</button>
+          <button class="tab" data-mtab="m-utilitas">⚡ ID Pelanggan Utilitas (4)</button>
+        </div>
+
+        <div class="tpane on" id="m-pengurus">
+          <div class="people">
+            <div class="person">
+              <div class="person-cover">
+                <div class="person-photo">AS<span class="cam" onclick="showToast('Unggah foto pengurus dikompres otomatis di browser')">📷</span></div>
+              </div>
+              <div class="person-body">
+                <span class="badge b-green">Takmir</span>
+                <div style="font-weight:800;font-size:15px;margin-top:6px;">H. Abdullah Syukur</div>
+                <div class="t-sub">Ketua Takmir · 0812-3456-7890</div>
+              </div>
+            </div>
+
+            <div class="person">
+              <div class="person-cover gold">
+                <div class="person-photo" style="background:linear-gradient(140deg,#c8a24a,#8a6a14);">PH<span class="cam" onclick="showToast('Unggah foto marbot')">📷</span></div>
+              </div>
+              <div class="person-body">
+                <span class="badge b-gold">Marbot 24 Jam</span>
+                <div style="font-weight:800;font-size:15px;margin-top:6px;">Pak Hasan</div>
+                <div class="t-sub">Jaga Musafir 24J · Rp 2.000.000/bln</div>
+              </div>
+            </div>
+
+            <div class="person">
+              <div class="person-cover sky">
+                <div class="person-photo" style="background:linear-gradient(140deg,#2f6fb0,#1b446e);">AF<span class="cam" onclick="showToast('Unggah foto khatib')">📷</span></div>
+              </div>
+              <div class="person-body">
+                <span class="badge b-sky">Khatib &amp; Imam</span>
+                <div style="font-weight:800;font-size:15px;margin-top:6px;">Ust. Dr. H. Ahmad Fauzi</div>
+                <div class="t-sub">Khatib Jumat · Ujroh Rp 500.000</div>
+              </div>
+            </div>
+
+            <div class="person">
+              <div class="person-cover">
+                <div class="person-photo">SR<span class="cam" onclick="showToast('Unggah foto bendahara')">📷</span></div>
+              </div>
+              <div class="person-body">
+                <span class="badge b-green">Takmir</span>
+                <div style="font-weight:800;font-size:15px;margin-top:6px;">H. Slamet Raharjo</div>
+                <div class="t-sub">Bendahara Masjid · 0812-3456-7893</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tpane" id="m-aset">
+          <div class="assets">
+            <div class="asset">
+              <div class="asset-photo" style="background:linear-gradient(135deg,#e5eff9,#d0e2f5);">
+                ❄️
+                <span class="badge b-gray tag">AST-001</span>
+                <span class="badge b-green cond">✓ Baik</span>
+              </div>
+              <div class="asset-body">
+                <div style="font-weight:800;">AC Standing Floor 5 PK</div>
+                <div class="t-sub">Ruang Sholat Utama · 4 Unit</div>
+                <div style="margin-top:8px;font-weight:700;font-size:12.5px;" class="num">Rp 48.000.000</div>
+              </div>
+            </div>
+
+            <div class="asset">
+              <div class="asset-photo" style="background:linear-gradient(135deg,#f7efd9,#ebd9aa);">
+                🔊
+                <span class="badge b-gray tag">AST-002</span>
+                <span class="badge b-green cond">✓ Baik</span>
+              </div>
+              <div class="asset-body">
+                <div style="font-weight:800;">Sound System &amp; Mixer 16Ch</div>
+                <div class="t-sub">Ruang Sholat Utama · 1 Set</div>
+                <div style="margin-top:8px;font-weight:700;font-size:12.5px;" class="num">Rp 26.000.000</div>
+              </div>
+            </div>
+
+            <div class="asset">
+              <div class="asset-photo" style="background:linear-gradient(135deg,#eef8f2,#d1eadb);">
+                📺
+                <span class="badge b-gray tag">AST-003</span>
+                <span class="badge b-green cond">✓ Baik</span>
+              </div>
+              <div class="asset-body">
+                <div style="font-weight:800;">Smart TV Display 55 Inch</div>
+                <div class="t-sub">Serambi &amp; Lantai 2 · 2 Unit</div>
+                <div style="margin-top:8px;font-weight:700;font-size:12.5px;" class="num">Rp 14.000.000</div>
+              </div>
+            </div>
+
+            <div class="asset">
+              <div class="asset-photo" style="background:linear-gradient(135deg,#f1e9f7,#e1d0ee);">
+                🛏️
+                <span class="badge b-gray tag">AST-004</span>
+                <span class="badge b-gold cond">⚠ Cek Rutin</span>
+              </div>
+              <div class="asset-body">
+                <div style="font-weight:800;">Matras &amp; Loker Musafir 24J</div>
+                <div class="t-sub">Ruang Musafir · 10 Set</div>
+                <div style="margin-top:8px;font-weight:700;font-size:12.5px;" class="num">Rp 12.500.000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tpane" id="m-utilitas">
+          <div class="grid-2">
+            <div class="util-card">
+              <div class="util-ico" style="background:var(--gold-soft);color:#8a6a14;">⚡</div>
+              <div>
+                <div class="t-sub">Listrik PLN · Meteran Utama Masjid</div>
+                <div class="util-no">512340098821</div>
+                <div style="font-size:11.5px;color:var(--jade);font-weight:700;">PLN Pascabayar 13.200 VA · Auto-fill aktif</div>
+              </div>
+            </div>
+            <div class="util-card">
+              <div class="util-ico" style="background:var(--gold-soft);color:#8a6a14;">⚡</div>
+              <div>
+                <div class="t-sub">Listrik PLN · Area Musafir 24 Jam</div>
+                <div class="util-no">512340098899</div>
+                <div style="font-size:11.5px;color:var(--jade);font-weight:700;">PLN 3.500 VA · Auto-fill aktif</div>
+              </div>
+            </div>
+            <div class="util-card">
+              <div class="util-ico" style="background:var(--sky-soft);color:var(--sky);">💧</div>
+              <div>
+                <div class="t-sub">Air PDAM · Tempat Wudhu &amp; Utama</div>
+                <div class="util-no">0412008812</div>
+                <div style="font-size:11.5px;color:var(--jade);font-weight:700;">Perumda Tugu Tirta Malang</div>
+              </div>
+            </div>
+            <div class="util-card">
+              <div class="util-ico" style="background:var(--mint);color:var(--emerald);">🌐</div>
+              <div>
+                <div class="t-sub">Internet / WiFi · Live Kajian</div>
+                <div class="util-no">BIZ-MLG-88412</div>
+                <div style="font-size:11.5px;color:var(--jade);font-weight:700;">Biznet 100 Mbps</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 4: PROGRAM MASJID DINAMIS
+           ================================================================= -->
+      <section class="view" id="view-program">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Manajemen Program</div>
+            <h1 class="page-title">Program Masjid Dinamis</h1>
+            <p class="page-sub">Program yang sudah memiliki transaksi terkunci dari penghapusan agar keutuhan laporan tetap terjaga—hanya bisa diganti nama atau dinonaktifkan.</p>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Program baru dapat ditambahkan dari form')">+ Tambah Program</button>
+        </div>
+
+        <div class="card">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Program Masjid</th>
+                <th>Riwayat Transaksi</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="t-main">Makan Siang Gratis</div><div class="t-sub">Penyediaan makan siang gratis untuk jamaah &amp; musafir</div></td>
+                <td><span class="badge b-gold">🔒 2 Transaksi</span></td>
+                <td><span class="badge b-green">✓ Aktif</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm" onclick="showToast('Edit nama program')">✏️ Edit</button>
+                  <button class="btn btn-ghost btn-sm" onclick="showToast('Program dinonaktifkan tanpa menghapus arsip')">Nonaktifkan</button>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="t-main">Buka Bersama Gratis</div><div class="t-sub">Takjil &amp; buka puasa sunnah/Ramadhan bersama</div></td>
+                <td><span class="badge b-gold">🔒 1 Transaksi</span></td>
+                <td><span class="badge b-green">✓ Aktif</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm" onclick="showToast('Edit nama program')">✏️ Edit</button>
+                  <button class="btn btn-ghost btn-sm">Nonaktifkan</button>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="t-main">Layanan Musafir 24 Jam</div><div class="t-sub">Konsumsi &amp; kebutuhan pantry musafir singgah</div></td>
+                <td><span class="badge b-gold">🔒 1 Transaksi</span></td>
+                <td><span class="badge b-green">✓ Aktif</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm">✏️ Edit</button>
+                  <button class="btn btn-ghost btn-sm">Nonaktifkan</button>
+                </td>
+              </tr>
+              <tr>
+                <td><div class="t-main">Sembako &amp; Sosial</div><div class="t-sub">Paket sembako rutin untuk warga dhuafa &amp; yatim</div></td>
+                <td><span class="badge b-gray">0 Transaksi</span></td>
+                <td><span class="badge b-green">✓ Aktif</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm">✏️ Edit</button>
+                  <button class="btn btn-danger btn-sm" onclick="showToast('Program tanpa transaksi dapat dihapus')">🗑️ Hapus</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 5: LAPORAN JUMAT (TAMPILAN KERTAS RESMI)
+           ================================================================= -->
+      <section class="view" id="view-laporan">
+        <div class="page-head no-print">
+          <div>
+            <div class="eyebrow">Pelaporan Otomatis</div>
+            <h1 class="page-title">Laporan Keuangan Jumat</h1>
+            <p class="page-sub">Siap cetak A4 atau simpan PDF untuk papan pengumuman dan jamaah Jumat.</p>
+          </div>
+          <button class="btn btn-gold" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        </div>
+
+        <div class="paper">
+          <div class="kop">
+            <div class="kop-logo">ف</div>
+            <div>
+              <div class="serif" style="font-size:21px;font-weight:600;color:#0b2a22;">MASJID AL FALAH GADANG</div>
+              <div style="font-size:12.5px;color:#5a6962;">Jl. Kolonel Sugiono, Gadang, Kec. Sukun, Kota Malang</div>
+              <div style="font-size:11.5px;color:#7a6838;margin-top:2px;">BSI: 7123456789 (a.n. Takmir Masjid Al Falah Gadang) · masjidalfalahgadang.com</div>
+            </div>
+          </div>
+
+          <div style="text-align:center;margin-bottom:18px;">
+            <div class="serif" style="font-size:17px;font-weight:600;">LAPORAN POSISI KEUANGAN &amp; LAYANAN PEKANAN</div>
+            <div style="font-size:12px;color:#6b7a73;">Per Jumat, 25 Desember 2026 / 15 Jumadil Akhir 1448 H</div>
+          </div>
+
+          <h4>A. Posisi Saldo per Pos Dana Syariat (Terpisah)</h4>
+          <div class="paper-row"><span>1. Kas Operasional / Infaq Umum</span><strong class="num">Rp 42.850.000</strong></div>
+          <div class="paper-row"><span>2. Dana Zakat Maal &amp; Fitrah (Terkunci 8 Asnaf)</span><strong class="num">Rp 18.400.000</strong></div>
+          <div class="paper-row"><span>3. Pokok Dana Wakaf Produktif (Abadi)</span><strong class="num">Rp 125.000.000</strong></div>
+          <div class="paper-row"><span>4. Dana Sosial &amp; Santunan Yatim</span><strong class="num">Rp 11.200.000</strong></div>
+
+          <h4>B. Layanan Sosial &amp; Musafir 24 Jam (Agregat Hifdzul 'Irdh)</h4>
+          <div class="paper-row"><span>Penyaluran Zakat Desember (Identitas Diprivasi)</span><strong>25 KK (Wilayah RW 03)</strong></div>
+          <div class="paper-row"><span>Musafir Singgah &amp; Menginap Bulan Ini</span><strong>142 Orang</strong></div>
+
+          <h4>C. Rekap Donasi Natura (Non-Tunai, Terpisah dari Kas Uang)</h4>
+          <div class="paper-row"><span>Nasi Kotak Ayam Bakar (Makan Siang Gratis)</span><strong>80 Porsi</strong></div>
+          <div class="paper-row"><span>Sayur Bayam, Wortel, Tahu &amp; Tempe</span><strong>15 Kg</strong></div>
+          <div class="paper-row"><span>Paket Takjil Kurma &amp; Kolak (Buka Bersama)</span><strong>60 Box</strong></div>
+
+          <div class="sign">
+            <div>Mengetahui,<br/><strong>Ketua Takmir</strong><div class="sp"></div><strong>H. Abdullah Syukur</strong></div>
+            <div>Malang, 25 Desember 2026<br/><strong>Bendahara Masjid</strong><div class="sp"></div><strong>H. Slamet Raharjo</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 6: PENERIMA MANFAAT (MUSTAHIK & YATIM)
+           ================================================================= -->
+      <section class="view" id="view-mustahik">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Hifdzul 'Irdh · AES-256</div>
+            <h1 class="page-title">Penerima Manfaat (Mustahik &amp; Yatim)</h1>
+            <p class="page-sub">Identitas dienkripsi di database. Laporan publik otomatis hanya menampilkan wilayah agregat.</p>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Form tambah mustahik terenkripsi AES-256')">+ Tambah Penerima Manfaat</button>
+        </div>
+
+        <div class="card">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Penerima (Privat)</th>
+                <th>Kategori</th>
+                <th>Wilayah Agregat</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="t-main">Warga Binaan #1</div><div class="t-sub">NIK 3573••••••••0001 · Jl. Gadang Gg. 2</div></td>
+                <td><span class="badge b-gold">Fakir (Asnaf)</span></td>
+                <td><strong>RW 03 Gadang</strong></td>
+                <td><span class="badge b-green">✓ Disetujui</span></td>
+                <td><button class="btn btn-ghost btn-sm" onclick="showToast('Akses detail dicatat ke Audit Log')">Detail &amp; Riwayat</button></td>
+              </tr>
+              <tr>
+                <td><div class="t-main">Warga Binaan #2</div><div class="t-sub">NIK 3573••••••••0002 · Jl. Gadang Gg. 3</div></td>
+                <td><span class="badge b-gold">Miskin (Asnaf)</span></td>
+                <td><strong>RW 03 Gadang</strong></td>
+                <td><span class="badge b-gold">⏳ Menunggu</span></td>
+                <td><button class="btn btn-primary btn-sm" onclick="showToast('Mustahik disetujui takmir')">Setujui</button></td>
+              </tr>
+              <tr>
+                <td><div class="t-main">Ananda Ahmad (Yatim)</div><div class="t-sub">NIK 3573••••••••0009 · Jl. Kolonel Sugiono</div></td>
+                <td><span class="badge b-plum">Anak Yatim / Sosial</span></td>
+                <td><strong>RW 02 Gadang</strong></td>
+                <td><span class="badge b-green">✓ Disetujui</span></td>
+                <td><button class="btn btn-ghost btn-sm">Detail &amp; Riwayat</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 7: MASJID RAMAH MUSAFIR 24 JAM (OCR KTP + WAJAH)
+           ================================================================= -->
+      <section class="view" id="view-musafir">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Layanan 24 Jam · Client-Side OCR</div>
+            <h1 class="page-title">Masjid Ramah Musafir</h1>
+            <p class="page-sub">Pindai e-KTP langsung di browser (0% beban server cPanel) &amp; foto wajah terenkripsi AES-256.</p>
+          </div>
+          <button class="btn btn-gold" onclick="showToast('Ekspor laporan agregat & detail teraudit siap')">📄 Ekspor Laporan</button>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Check-In Musafir Baru</div>
+              <span class="badge b-green" id="v2OcrBadge">Siap Scan OCR</span>
+            </div>
+
+            <div class="scan-zone">
+              <div class="grid-2">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--gold-2);margin-bottom:6px;">1. FOTO IDENTITAS (e-KTP / SIM)</div>
+                  <div class="id-card" id="v2IdCard">
+                    <div class="laser"></div>
+                    <div id="v2IdText" style="padding:10px;font-size:12px;color:#cde0d7;">
+                      🪪 Posisikan e-KTP di bingkai<br/>
+                      <span style="opacity:.7;font-size:11px;">Diproses Tesseract.js di browser</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-gold btn-sm" id="btnV2Scan" style="width:100%;margin-top:8px;">📷 Simulasi Foto &amp; Baca OCR</button>
+                </div>
+
+                <div style="display:flex;flex-direction:column;justify-content:space-between;">
+                  <div style="font-size:11px;font-weight:700;color:#8de7bf;margin-bottom:6px;">2. FOTO WAJAH (LIVE)</div>
+                  <div class="face-oval" id="v2FaceOval">👤</div>
+                  <button class="btn btn-soft btn-sm" id="btnV2Face" style="width:100%;margin-top:8px;">🤳 Ambil Foto Wajah</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="ocr-field"><span>NIK (16 Digit)</span><b id="oNik">—<span class="conf" id="cNik"></span></b></div>
+              <div class="ocr-field"><span>Nama Lengkap</span><b id="oNama">—<span class="conf" id="cNama"></span></b></div>
+              <div class="ocr-field"><span>Tempat, Tgl Lahir</span><b id="oTtl">—</b></div>
+              <div class="ocr-field"><span>Kota Asal</span><b id="oKota">—</b></div>
+              <div class="ocr-field" style="border-bottom:0;"><span>Alamat</span><b id="oAlamat">—</b></div>
+            </div>
+
+            <button class="btn btn-primary" id="btnV2SaveMusafir" style="width:100%;margin-top:12px;">✓ Simpan Check-In Musafir</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Sedang Singgah / Menginap</div>
+              <span class="badge b-gold" id="v2MusafirCount">2 Aktif</span>
+            </div>
+            <table class="table">
+              <thead>
+                <tr><th>Musafir</th><th>Keperluan</th><th>Status</th></tr>
+              </thead>
+              <tbody id="v2MusafirBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 8: DONASI NATURA (KANBAN 3 KOLOM)
+           ================================================================= -->
+      <section class="view" id="view-natura">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Non-Tunai · Terpisah dari Kas Uang</div>
+            <h1 class="page-title">Donasi Natura (Makanan &amp; Sayur)</h1>
+            <p class="page-sub">Kelola kiriman sayur, nasi kotak, takjil, dan minuman untuk Makan Siang Gratis &amp; Buka Bersama dalam papan status.</p>
+          </div>
+          <button class="btn btn-primary" onclick="addSampleNatura()">+ Catat Kiriman Natura</button>
+        </div>
+
+        <div class="kanban" id="naturaKanban"></div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 9: IDENTITAS MASJID
+           ================================================================= -->
+      <section class="view" id="view-identitas">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Multi-Tenant Profil</div>
+            <h1 class="page-title">Identitas &amp; Profil Masjid</h1>
+            <p class="page-sub">Logo, alamat, rekening syariah, dan teks berjalan Display TV terpusat di satu halaman.</p>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Identitas masjid tersimpan & Display TV tersinkronisasi')">✓ Simpan Perubahan</button>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="grid-2">
+              <div class="field"><label class="label">Kode Tenant</label><input class="input" value="AFG-MLG-01" disabled/></div>
+              <div class="field"><label class="label">Nama Resmi Masjid</label><input class="input" value="Masjid Al Falah Gadang"/></div>
+            </div>
+            <div class="field"><label class="label">Alamat Lengkap</label><input class="input" value="Jl. Kolonel Sugiono, Gadang, Kec. Sukun, Kota Malang"/></div>
+            <div class="grid-2">
+              <div class="field"><label class="label">Bank Syariah</label><input class="input" value="Bank Syariah Indonesia (BSI)"/></div>
+              <div class="field"><label class="label">No. Rekening</label><input class="input" value="7123456789"/></div>
+            </div>
+            <div class="field"><label class="label">Running Text Display TV</label><input class="input" value="Masjid Al Falah Gadang terbuka 24 jam bagi musafir untuk beribadah, beristirahat, dan menginap."/></div>
+          </div>
+
+          <div class="card" style="text-align:center;">
+            <div class="card-title" style="margin-bottom:14px;">Logo &amp; QRIS Masjid</div>
+            <div class="brand-mark" style="width:82px;height:90px;font-size:40px;margin:0 auto 12px;border-radius:41px 41px 16px 16px;">ف</div>
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Logo otomatis dikompres & disimpan di public/uploads/masjid/')">🖼️ Unggah Logo Baru</button>
+            <div class="divider"></div>
+            <div style="width:110px;height:110px;margin:0 auto 10px;border-radius:12px;border:5px solid #fff;box-shadow:var(--sh-1);background:repeating-conic-gradient(var(--ink) 0% 25%,#fff 0% 50%) 50%/16px 16px;"></div>
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Gambar QRIS masjid siap diperbarui')">📱 Unggah Gambar QRIS</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 10: AKUN PENGGUNA & PERAN
+           ================================================================= -->
+      <section class="view" id="view-akun">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Keamanan Akses</div>
+            <h1 class="page-title">Akun Pengguna &amp; Peran</h1>
+            <p class="page-sub">Kelola akun login pengurus, petugas 24 jam, dan khatib.</p>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Buat akun pengguna baru')">+ Tambah Akun</button>
+        </div>
+
+        <div class="card">
+          <table class="table">
+            <thead><tr><th>Pengguna</th><th>Peran</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar gold">AS</div><div><div class="t-main">H. Abdullah Syukur <span class="badge b-green">Anda</span></div><div class="t-sub">takmir@masjidalfalahgadang.com</div></div></div></td>
+                <td><span class="badge b-green">Takmir (Penuh)</span></td>
+                <td><span class="badge b-green">✓ Aktif</span></td>
+                <td><button class="btn btn-ghost btn-sm" onclick="showToast('Reset sandi dicatat di Audit Log')">🔑 Reset Sandi</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar">PA</div><div><div class="t-main">Pak Ahmad</div><div class="t-sub">marbot@masjidalfalahgadang.com</div></div></div></td>
+                <td><span class="badge b-gold">Marbot 24 Jam</span></td>
+                <td><span class="badge b-green">✓ Aktif</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm">🔑 Reset Sandi</button>
+                  <button class="btn btn-ghost btn-sm">Nonaktifkan</button>
+                </td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar sky">AF</div><div><div class="t-main">Ust. Dr. H. Ahmad Fauzi</div><div class="t-sub">khatib@masjidalfalahgadang.com</div></div></div></td>
+                <td><span class="badge b-sky">Khatib</span></td>
+                <td><span class="badge b-green">✓ Aktif</span></td>
+                <td><button class="btn btn-ghost btn-sm">🔑 Reset Sandi</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 11: DISPLAY TV (16:9)
+           ================================================================= -->
+      <section class="view" id="view-tv">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Smart Signage · Offline-First</div>
+            <h1 class="page-title">Pratinjau Display TV (16:9)</h1>
+            <p class="page-sub">Tampilan tenang untuk layar TV serambi &amp; lantai 2, tersinkronisasi via Smart Polling.</p>
+          </div>
+          <div class="seg" id="tvModeSeg">
+            <button class="on" data-tvm="normal">Normal</button>
+            <button data-tvm="live">🔴 Live Kajian</button>
+            <button data-tvm="khusyuk">Khusyuk</button>
+          </div>
+        </div>
+
+        <div class="tv-frame">
+          <div class="tv" id="tvPreviewScreen">
+            <div class="tv-head">
+              <div style="display:flex;align-items:center;gap:1em;">
+                <div class="brand-mark" style="width:2.8em;height:3em;font-size:1.5em;">ف</div>
+                <div>
+                  <div style="font-family:var(--f-display);font-size:1.4em;font-weight:600;">MASJID AL FALAH GADANG</div>
+                  <div style="font-size:.85em;color:#a9cbbd;">Jl. Kolonel Sugiono, Gadang, Kota Malang</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="color:var(--gold-2);font-weight:700;">17 Jumadil Akhir 1448 H</div>
+                <div style="font-size:.85em;color:#a9cbbd;">Ahad, 27 Desember 2026</div>
+              </div>
+            </div>
+
+            <div class="tv-body">
+              <div class="tv-slide" id="tvSlideArea">
+                <span class="badge b-gold" style="font-size:.8em;">Transparansi 4 Pos Dana Terpisah</span>
+                <div class="serif" style="font-size:1.8em;margin:.4em 0 .8em;">Ringkasan Saldo Kas Masjid</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8em;">
+                  <div style="background:rgba(0,0,0,.25);padding:1em;border-radius:.9em;border-left:3px solid var(--jade);">
+                    <div style="font-size:.8em;color:#a9cbbd;">Kas Operasional</div>
+                    <div class="serif num" style="font-size:1.5em;">Rp 42.850.000</div>
+                  </div>
+                  <div style="background:rgba(0,0,0,.25);padding:1em;border-radius:.9em;border-left:3px solid var(--gold);">
+                    <div style="font-size:.8em;color:#a9cbbd;">Dana Zakat (8 Asnaf)</div>
+                    <div class="serif num" style="font-size:1.5em;">Rp 18.400.000</div>
+                  </div>
+                  <div style="background:rgba(0,0,0,.25);padding:1em;border-radius:.9em;border-left:3px solid #6aa6dd;">
+                    <div style="font-size:.8em;color:#a9cbbd;">Wakaf Produktif</div>
+                    <div class="serif num" style="font-size:1.5em;">Rp 125.000.000</div>
+                  </div>
+                  <div style="background:rgba(0,0,0,.25);padding:1em;border-radius:.9em;border-left:3px solid #c99ce6;">
+                    <div style="font-size:.8em;color:#a9cbbd;">Dana Sosial &amp; Yatim</div>
+                    <div class="serif num" style="font-size:1.5em;">Rp 11.200.000</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tv-clock">
+                <div style="font-size:.85em;letter-spacing:.12em;color:var(--gold-2);font-weight:700;">WAKTU LOKAL (WIB)</div>
+                <div class="tv-time num" id="tvBigClock">22:55</div>
+                <div style="background:rgba(31,122,90,.28);padding:.8em;border-radius:1em;font-size:.95em;">
+                  Menuju Subuh · <strong class="num">03:54</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="tv-prayers">
+              <div class="tv-p next"><div class="n">Subuh</div><div class="t num">03:54</div></div>
+              <div class="tv-p"><div class="n">Syuruq</div><div class="t num">05:14</div></div>
+              <div class="tv-p"><div class="n">Dzuhur</div><div class="t num">11:36</div></div>
+              <div class="tv-p"><div class="n">Ashar</div><div class="t num">15:25</div></div>
+              <div class="tv-p"><div class="n">Maghrib</div><div class="t num">17:51</div></div>
+              <div class="tv-p"><div class="n">Isya</div><div class="t num">19:06</div></div>
+            </div>
+
+            <div class="tv-ticker">
+              <span>Masjid Al-Falah Gadang terbuka 24 jam bagi musafir • Mohon menonaktifkan nada dering HP selama berada di dalam masjid • Penyaluran zakat Desember tersalurkan kepada 25 KK RW 03.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 12: HALAMAN LOGIN (BERSIH — HANYA LOGO & NAMA MASJID)
+           ================================================================= -->
+      <section class="view" id="view-login">
+        <div style="min-height:620px;border-radius:var(--r-xl);padding:40px 20px;display:grid;place-items:center;background:radial-gradient(700px 420px at 20% 15%,rgba(200,162,74,.16),transparent 60%),linear-gradient(155deg,#071b16 0%,#0d3328 55%,#09251e 100%);" class="pattern">
+          <div style="width:100%;max-width:410px;background:var(--card);border-radius:28px;padding:40px 32px 32px;box-shadow:var(--sh-3);position:relative;">
+            <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:5px;border-radius:0 0 99px 99px;background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--gold));"></div>
+
+            <div style="text-align:center;margin-bottom:26px;">
+              <div class="brand-mark" style="width:76px;height:84px;font-size:36px;margin:0 auto 14px;border-radius:38px 38px 16px 16px;background:linear-gradient(160deg,#0f5132,#0b2a22);color:var(--gold-2);">ف</div>
+              <h2 class="serif" style="font-size:24px;font-weight:600;">Masjid Al Falah Gadang</h2>
+            </div>
+
+            <div class="field"><label class="label">Email</label><input class="input" type="email" placeholder="nama@email.com"/></div>
+            <div class="field"><label class="label">Kata Sandi</label><input class="input" type="password" placeholder="••••••••"/></div>
+            <button class="btn btn-primary btn-lg" style="width:100%;margin-top:4px;" onclick="goTo('dashboard');showToast('Selamat datang kembali')">Masuk</button>
+
+            <div style="margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);text-align:center;font-size:11.5px;color:var(--muted);">
+              <strong style="color:var(--text);letter-spacing:.08em;">IMARA</strong> · Kelola Masjid, Makmurkan Umat
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       SLIDE-OVER DRAWER WIZARD (CATAT TRANSAKSI 4 LANGKAH RAMAH TABLET)
+       ===================================================================== -->
+  <div class="scrim" id="scrim" onclick="closeWizard()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div class="eyebrow">Pencatatan Kas Syariah</div>
+          <div class="serif" style="font-size:22px;font-weight:600;">Catat Transaksi Baru</div>
+        </div>
+        <button class="icon-btn" onclick="closeWizard()">✕</button>
+      </div>
+      <div class="stepper">
+        <div class="step on" data-st="1"><i></i>1. Pos &amp; Jenis</div>
+        <div class="step" data-st="2"><i></i>2. Nominal</div>
+        <div class="step" data-st="3"><i></i>3. Detail</div>
+        <div class="step" data-st="4"><i></i>4. Selesai</div>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Step 1 -->
+      <div class="wpane on" data-wp="1">
+        <label class="label">Jenis Transaksi</label>
+        <div class="pick-grid" style="margin-bottom:18px;">
+          <button type="button" class="pick on" data-wtipe="masuk"><b>📥 Kas Masuk (+)</b><small>Infaq, zakat, wakaf, atau santunan</small></button>
+          <button type="button" class="pick" data-wtipe="keluar"><b>📤 Kas Keluar (-)</b><small>Utilitas, honor, atau penyaluran</small></button>
+        </div>
+        <label class="label">Pilih Pos Dana Syariat (Terpisah)</label>
+        <div class="pick-grid" id="wPosGrid">
+          <button type="button" class="pick on" data-wpos="operasional" data-wnama="Kas Operasional"><b>🕌 Kas Operasional</b><small>Rp 42.850.000</small></button>
+          <button type="button" class="pick" data-wpos="zakat" data-wnama="Dana Zakat (8 Asnaf)"><b>🌾 Dana Zakat</b><small>Rp 18.400.000 · 8 Asnaf</small></button>
+          <button type="button" class="pick" data-wpos="wakaf" data-wnama="Wakaf Produktif" data-wabadi="1"><b>🏛️ Wakaf Produktif</b><small>Rp 125.000.000 · Abadi</small></button>
+          <button type="button" class="pick" data-wpos="sosial" data-wnama="Dana Sosial & Yatim"><b>🤝 Sosial &amp; Yatim</b><small>Rp 11.200.000</small></button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="wpane" data-wp="2">
+        <div class="money-box">
+          <div style="font-size:11.5px;color:var(--muted);font-weight:700;">NOMINAL POKOK (RUPIAH)</div>
+          <input type="number" class="money-input num" id="wNominal" value="500000" min="1000" step="1000" />
+        </div>
+        <div class="chips" style="margin-bottom:18px;justify-content:center;">
+          <button type="button" class="chip" data-wnom="50000">Rp 50 rb</button>
+          <button type="button" class="chip" data-wnom="100000">Rp 100 rb</button>
+          <button type="button" class="chip" data-wnom="250000">Rp 250 rb</button>
+          <button type="button" class="chip on" data-wnom="500000">Rp 500 rb</button>
+          <button type="button" class="chip" data-wnom="1000000">Rp 1 jt</button>
+        </div>
+        <label class="label">Metode Pembayaran</label>
+        <div class="grid-3">
+          <button type="button" class="pick on" data-wmet="Tunai" style="text-align:center;"><b>💵 Tunai</b></button>
+          <button type="button" class="pick" data-wmet="QRIS" style="text-align:center;"><b>📱 QRIS</b></button>
+          <button type="button" class="pick" data-wmet="Transfer" style="text-align:center;"><b>🏦 Transfer</b></button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="wpane" data-wp="3">
+        <div id="wKeluarExtra" style="display:none;margin-bottom:14px;">
+          <label class="label">Kategori Pengeluaran</label>
+          <div class="chips" style="margin-bottom:12px;">
+            <button type="button" class="chip on" data-wkat="Listrik PLN">⚡ Listrik PLN</button>
+            <button type="button" class="chip" data-wkat="Air PDAM">💧 Air PDAM</button>
+            <button type="button" class="chip" data-wkat="Honor Marbot">👥 Honor Marbot</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label class="label">ID Pelanggan (Auto Master)</label><input class="input" id="wIdPel" value="512340098821 — Meteran Utama"/></div>
+            <div class="field"><label class="label">Bulan Tagihan</label><input class="input" type="month" value="2026-12"/></div>
+          </div>
+        </div>
+        <div class="field"><label class="label">Akad Transaksi</label><input class="input" id="wAkad" value="Infaq Operasional Masjid"/></div>
+        <div class="field"><label class="label">Keterangan</label><input class="input" id="wKet" placeholder="Catatan singkat transaksi..."/></div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="wpane" data-wp="4">
+        <div class="receipt">
+          <div class="receipt-row"><span>Jenis</span><b id="rTipe">Kas Masuk</b></div>
+          <div class="receipt-row"><span>Pos Dana</span><b id="rPos">Kas Operasional</b></div>
+          <div class="receipt-row"><span>Nominal</span><b class="num" id="rNom" style="font-size:18px;color:var(--emerald);">Rp 500.000</b></div>
+          <div class="receipt-row"><span>Metode</span><b id="rMet">Tunai</b></div>
+          <div class="receipt-row"><span>Akad</span><b id="rAkad">Infaq Operasional Masjid</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="btn btn-ghost" id="wPrev" onclick="stepWizard(-1)" style="visibility:hidden;">← Kembali</button>
+      <button type="button" class="btn btn-primary" id="wNext" onclick="stepWizard(1)">Lanjut →</button>
+      <button type="button" class="btn btn-gold" id="wSave" onclick="saveWizardTx()" style="display:none;">✓ Simpan Transaksi</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"><i>✓</i> <span id="toastMsg">Tersimpan</span></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

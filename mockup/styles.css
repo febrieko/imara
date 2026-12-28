@@ -1,0 +1,1804 @@
+/* ==========================================================================
+   Aplikasi Manajemen Masjid Terpadu — Mockup UI/UX
+   Studi Kasus: Masjid Al Falah Gadang
+   Palet Adab Masjid: Hijau Zamrud, Emas Lembut, Krem Hangat, Mode Gelap Tenang
+   ========================================================================== */
+
+:root {
+  --emerald-950: #03221a;
+  --emerald-900: #064e3b;
+  --emerald-800: #065f46;
+  --emerald-700: #047857;
+  --emerald-600: #059669;
+  --emerald-100: #d1fae5;
+  --emerald-50: #ecfdf5;
+
+  --gold-600: #b48a1e;
+  --gold-500: #c9a227;
+  --gold-400: #e2c15a;
+  --gold-100: #fef9e7;
+
+  --cream-50: #fcfbf8;
+  --cream-100: #f6f3ec;
+  --cream-200: #ebe5d8;
+
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --white: #ffffff;
+
+  --blue-600: #2563eb;
+  --blue-50: #eff6ff;
+  --amber-600: #d97706;
+  --amber-50: #fffbeb;
+  --purple-600: #7c3aed;
+  --purple-50: #f5f3ff;
+  --rose-600: #e11d48;
+  --rose-50: #fff1f2;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(3, 34, 26, 0.14);
+
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'Amiri', 'Traditional Arabic', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cream-100);
+  color: var(--slate-800);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Subtle Islamic geometric pattern overlay */
+.islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Top Prototype Switcher Bar
+   ========================================================================== */
+.proto-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--emerald-950);
+  color: var(--white);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.proto-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.proto-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+  color: var(--emerald-950);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 2px 10px rgba(201, 162, 39, 0.35);
+}
+
+.proto-title h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.proto-title p {
+  font-size: 11px;
+  color: var(--gold-400);
+}
+
+.proto-tabs {
+  display: flex;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 4px;
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+
+.proto-tab {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.proto-tab:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.proto-tab.active {
+  background: var(--gold-500);
+  color: var(--emerald-950);
+  box-shadow: 0 2px 8px rgba(201, 162, 39, 0.3);
+}
+
+.tenant-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--cream-100);
+}
+
+.tenant-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+/* ==========================================================================
+   Main Container & View Switching
+   ========================================================================== */
+.main-stage {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.view-section {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.view-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--emerald-950);
+  letter-spacing: -0.02em;
+}
+
+.section-header p {
+  font-size: 13.5px;
+  color: var(--slate-600);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Buttons & Badges
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-primary {
+  background: var(--emerald-800);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--emerald-900);
+}
+
+.btn-gold {
+  background: var(--gold-500);
+  color: var(--emerald-950);
+}
+.btn-gold:hover {
+  background: var(--gold-600);
+  color: var(--white);
+}
+
+.btn-outline {
+  background: var(--white);
+  border-color: var(--slate-200);
+  color: var(--slate-700);
+}
+.btn-outline:hover {
+  border-color: var(--emerald-600);
+  color: var(--emerald-800);
+  background: var(--emerald-50);
+}
+
+.btn-danger {
+  background: var(--rose-600);
+  color: var(--white);
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-emerald { background: var(--emerald-100); color: var(--emerald-900); }
+.badge-gold { background: var(--gold-100); color: #8a660c; }
+.badge-blue { background: var(--blue-50); color: var(--blue-600); }
+.badge-purple { background: var(--purple-50); color: var(--purple-600); }
+.badge-rose { background: var(--rose-50); color: var(--rose-600); }
+.badge-slate { background: var(--slate-100); color: var(--slate-700); }
+
+/* ==========================================================================
+   VIEW 1: SMART DISPLAY TV MASJID (16:9)
+   ========================================================================== */
+.tv-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tv-mode-btn {
+  background: var(--white);
+  border: 1px solid var(--cream-200);
+  color: var(--slate-700);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tv-mode-btn:hover {
+  border-color: var(--emerald-700);
+}
+
+.tv-mode-btn.active {
+  background: var(--emerald-900);
+  color: var(--white);
+  border-color: var(--emerald-900);
+}
+
+.tv-bezel {
+  background: #0b1110;
+  padding: 14px;
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg), 0 0 0 2px #1f2d2a;
+  position: relative;
+}
+
+.tv-screen {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: linear-gradient(145deg, #04241c 0%, #07382b 55%, #031c15 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  color: var(--white);
+  position: relative;
+}
+
+/* TV Top Bar */
+.tv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 26px;
+  background: rgba(0, 0, 0, 0.28);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.22);
+}
+
+.tv-mosque-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tv-crest {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+  color: var(--emerald-950);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-arabic);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.tv-mosque-name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.tv-mosque-addr {
+  font-size: 12px;
+  color: #a7f3d0;
+  opacity: 0.9;
+}
+
+.tv-datetime {
+  text-align: right;
+}
+
+.tv-hijri {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-400);
+}
+
+.tv-gregorian {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+/* TV Main Split Body */
+.tv-body {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  gap: 20px;
+  padding: 20px 26px;
+  min-height: 0;
+}
+
+.tv-slide-stage {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.tv-slide {
+  display: none;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tv-slide.active {
+  display: flex;
+  animation: fadeIn 0.35s ease;
+}
+
+.tv-slide-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(201, 162, 39, 0.2);
+  color: var(--gold-400);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tv-slide-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 10px;
+  line-height: 1.25;
+}
+
+.tv-fund-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.tv-fund-box {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 4px solid var(--gold-400);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.tv-fund-box.zakat { border-left-color: #34d399; }
+.tv-fund-box.wakaf { border-left-color: #60a5fa; }
+.tv-fund-box.sosial { border-left-color: #f472b6; }
+
+.tv-fund-label {
+  font-size: 11px;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tv-fund-amount {
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.tv-fund-note {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.tv-slide-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tv-dot {
+  width: 24px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+}
+
+.tv-dot.active {
+  background: var(--gold-400);
+}
+
+/* TV Right Clock & Next Prayer Panel */
+.tv-clock-panel {
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.tv-clock-time {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+}
+
+.tv-clock-sec {
+  font-size: 24px;
+  color: var(--gold-400);
+}
+
+.tv-countdown-box {
+  background: rgba(5, 150, 105, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.tv-countdown-label {
+  font-size: 11.5px;
+  color: #a7f3d0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tv-countdown-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.tv-hadith-mini {
+  font-size: 12px;
+  color: #cbd5e1;
+  font-style: italic;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 10px;
+}
+
+/* TV 6 Prayer Times Strip */
+.tv-prayers {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  padding: 0 26px 14px;
+}
+
+.tv-prayer-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.tv-prayer-card.next {
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+  color: var(--emerald-950);
+  border-color: var(--gold-400);
+  box-shadow: 0 4px 16px rgba(201, 162, 39, 0.35);
+}
+
+.tv-prayer-name {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.tv-prayer-time {
+  font-size: 21px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+/* TV Running Text */
+.tv-ticker {
+  background: #021712;
+  border-top: 1px solid rgba(201, 162, 39, 0.3);
+  padding: 10px 26px;
+  font-size: 13px;
+  color: var(--cream-100);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tv-ticker-badge {
+  background: var(--gold-500);
+  color: var(--emerald-950);
+  font-weight: 800;
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.tv-ticker-track {
+  display: inline-block;
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(30%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* TV Special Overlays (Iqomah, Khusyuk, Live Kajian) */
+.tv-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px;
+}
+
+.tv-overlay.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+.tv-overlay.iqomah {
+  background: radial-gradient(circle at center, #064e3b 0%, #021c15 100%);
+}
+
+.tv-overlay.khusyuk {
+  background: #030706;
+  color: #9ca3af;
+}
+
+.tv-overlay.live {
+  background: #041914;
+  padding: 0;
+  display: none;
+  grid-template-rows: auto 1fr auto;
+}
+
+.tv-overlay.live.active {
+  display: grid;
+}
+
+.live-video-sim {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 35% 40%, #0d4a3a, #041712 75%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.live-pill {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  background: var(--rose-600);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--white);
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.iqomah-timer {
+  font-size: 92px;
+  font-weight: 800;
+  color: var(--gold-400);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  margin: 12px 0;
+}
+
+/* ==========================================================================
+   VIEW 2: DASHBOARD TAKMIR (ADMIN)
+   ========================================================================== */
+.admin-shell {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.admin-sidebar {
+  background: var(--white);
+  border: 1px solid var(--cream-200);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-group-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-400);
+  margin: 14px 10px 6px;
+}
+
+.sidebar-group-label:first-child {
+  margin-top: 4px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--slate-600);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sidebar-item:hover {
+  background: var(--cream-100);
+  color: var(--emerald-900);
+}
+
+.sidebar-item.active {
+  background: var(--emerald-50);
+  color: var(--emerald-900);
+}
+
+.syariah-notice {
+  background: linear-gradient(135deg, var(--emerald-900), var(--emerald-800));
+  color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.syariah-notice strong {
+  color: var(--gold-400);
+}
+
+.fund-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.fund-card {
+  background: var(--white);
+  border: 1px solid var(--cream-200);
+  border-top: 4px solid var(--emerald-700);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.fund-card.zakat { border-top-color: var(--gold-500); }
+.fund-card.wakaf { border-top-color: var(--blue-600); }
+.fund-card.sosial { border-top-color: var(--purple-600); }
+
+.fund-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.fund-card-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--slate-600);
+}
+
+.fund-card-amount {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--slate-900);
+  letter-spacing: -0.02em;
+}
+
+.fund-card-rule {
+  font-size: 11.5px;
+  color: var(--slate-500);
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--slate-200);
+}
+
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--cream-200);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 10px;
+}
+
+.card-head h3 {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-500);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.data-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--slate-100);
+  vertical-align: middle;
+}
+
+.amount-in { color: var(--emerald-700); font-weight: 700; }
+.amount-out { color: var(--rose-600); font-weight: 700; }
+
+/* ==========================================================================
+   VIEW 3: PORTAL DONATUR & WEBSITE MASJID
+   ========================================================================== */
+.donor-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.web-hero {
+  background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-800) 100%);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.web-live-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(225, 29, 72, 0.9);
+  color: var(--white);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.akad-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.akad-opt {
+  border: 1.5px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--white);
+}
+
+.akad-opt:hover {
+  border-color: var(--emerald-600);
+}
+
+.akad-opt.active {
+  border-color: var(--emerald-700);
+  background: var(--emerald-50);
+  box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.12);
+}
+
+.akad-opt-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.akad-opt-desc {
+  font-size: 11.5px;
+  color: var(--slate-500);
+  margin-top: 2px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--slate-700);
+  margin-bottom: 6px;
+}
+
+.form-input, .form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--slate-900);
+  background: var(--white);
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--emerald-700);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.nominal-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.chip {
+  background: var(--cream-100);
+  border: 1px solid var(--cream-200);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--slate-700);
+  cursor: pointer;
+}
+
+.chip:hover, .chip.active {
+  background: var(--emerald-800);
+  color: var(--white);
+  border-color: var(--emerald-800);
+}
+
+.fee-box {
+  background: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+
+.akad-declaration {
+  background: var(--gold-100);
+  border: 1px solid #ead48a;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: #5c4308;
+  margin-bottom: 16px;
+}
+
+.privacy-card {
+  background: var(--emerald-50);
+  border: 1px solid var(--emerald-100);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   VIEW 4: PWA OPERASIONAL (MARBOT, KHATIB, MUSTAHIK)
+   ========================================================================== */
+.mobile-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.phone-frame {
+  background: var(--slate-900);
+  border-radius: 32px;
+  padding: 12px;
+  box-shadow: var(--shadow-lg);
+}
+
+.phone-screen {
+  background: var(--cream-50);
+  border-radius: 22px;
+  overflow: hidden;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-appbar {
+  background: var(--emerald-900);
+  color: var(--white);
+  padding: 16px 18px 18px;
+}
+
+.phone-appbar.khatib { background: #1e3a5f; }
+.phone-appbar.mustahik { background: #3b2f5c; }
+
+.phone-role {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.phone-title {
+  font-size: 17px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.phone-body {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.check-item input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--emerald-700);
+}
+
+.check-item.done span {
+  text-decoration: line-through;
+  color: var(--slate-400);
+}
+
+.qr-coupon {
+  background: var(--white);
+  border: 2px dashed var(--emerald-700);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.qr-box {
+  width: 126px;
+  height: 126px;
+  margin: 10px auto;
+  background: repeating-conic-gradient(#0f172a 0% 25%, #fff 0% 50%) 50% / 18px 18px;
+  border: 6px solid var(--white);
+  box-shadow: 0 0 0 2px var(--slate-900);
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   Modal (Laporan Jumat & E-Receipt)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  max-width: 520px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.2s ease;
+}
+
+/* ==========================================================================
+   VIEW 5: RAMAH MUSAFIR 24 JAM (OCR IDENTITAS & FOTO WAJAH)
+   ========================================================================== */
+.musafir-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.musafir-hero {
+  background: linear-gradient(135deg, #064e3b 0%, #0f5132 60%, #134e4a 100%);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.capture-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.capture-box {
+  background: var(--slate-900);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid var(--slate-700);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 176px;
+}
+
+.capture-box.captured {
+  border-color: var(--emerald-600);
+  background: #06281f;
+}
+
+.ktp-frame {
+  border: 2px dashed rgba(226, 193, 90, 0.7);
+  border-radius: 10px;
+  padding: 14px 10px;
+  margin: 8px 0 10px;
+  background: rgba(255, 255, 255, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.face-oval {
+  width: 72px;
+  height: 86px;
+  border: 2px dashed rgba(52, 211, 153, 0.8);
+  border-radius: 50%;
+  margin: 8px auto 10px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.scan-laser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #34d399;
+  box-shadow: 0 0 12px #34d399;
+  top: 0;
+  display: none;
+}
+
+.scanning .scan-laser {
+  display: block;
+  animation: scanMove 0.9s linear infinite;
+}
+
+@keyframes scanMove {
+  0% { top: 0%; }
+  100% { top: 96%; }
+}
+
+.ocr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.musafir-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-mini {
+  background: var(--white);
+  border: 1px solid var(--cream-200);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-mini-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--slate-500);
+}
+
+.stat-mini-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--emerald-950);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   TAKMIR DESIGN OPTION SWITCHER & 3 PROFESSIONAL VARIANTS
+   ========================================================================== */
+.design-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.design-opt-card {
+  background: var(--white);
+  border: 2px solid var(--cream-200);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.design-opt-card:hover {
+  border-color: var(--emerald-600);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.design-opt-card.active {
+  border-color: var(--emerald-800);
+  background: var(--emerald-50);
+  box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.14);
+}
+
+.design-swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.swatch-a { background: linear-gradient(135deg, #064e3b, #c9a227); color: #fff; }
+.swatch-b { background: linear-gradient(135deg, #ffffff, #e2e8f0); border: 1px solid #cbd5e1; color: #0f172a; }
+.swatch-c { background: linear-gradient(135deg, #0b1412, #134e4a); color: #34d399; border: 1px solid #1f3b34; }
+
+.design-opt-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.design-opt-desc {
+  font-size: 11.5px;
+  color: var(--slate-500);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.takmir-variant {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.takmir-variant.active {
+  display: block;
+}
+
+/* --- OPSI A: EXECUTIVE EMERALD --- */
+.exec-shell {
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  gap: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--cream-200);
+  box-shadow: var(--shadow-lg);
+  background: var(--cream-50);
+}
+
+.exec-sidebar {
+  background: linear-gradient(180deg, #03221a 0%, #06382b 100%);
+  color: #cbd5e1;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.exec-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 18px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.exec-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+  color: var(--emerald-950);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-arabic);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.exec-nav-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(226, 193, 90, 0.75);
+  margin: 14px 10px 6px;
+  font-weight: 700;
+}
+
+.exec-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d1fae5;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.exec-nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.exec-nav-item.active {
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0.22), rgba(201, 162, 39, 0.06));
+  color: var(--gold-400);
+  border-left: 3px solid var(--gold-400);
+}
+
+.exec-main {
+  padding: 24px;
+}
+
+.exec-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.exec-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.exec-fund-card {
+  background: var(--white);
+  border: 1px solid var(--cream-200);
+  border-radius: 14px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.exec-fund-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--emerald-700);
+}
+
+.exec-fund-card.zakat::before { background: var(--gold-500); }
+.exec-fund-card.wakaf::before { background: var(--blue-600); }
+.exec-fund-card.sosial::before { background: var(--purple-600); }
+
+.mini-progress {
+  height: 6px;
+  background: var(--slate-100);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.mini-progress-bar {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--emerald-600);
+}
+
+.chart-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  align-items: end;
+  height: 150px;
+  padding: 12px 8px 0;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.chart-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 46px;
+  border-radius: 8px 8px 0 0;
+  transition: height 0.3s ease;
+}
+
+/* --- OPSI B: CLEAN MODERN SAAS --- */
+.saas-shell {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.saas-topnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--slate-200);
+  background: #ffffff;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.saas-nav-pills {
+  display: flex;
+  gap: 4px;
+  background: var(--slate-100);
+  padding: 4px;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.saas-pill {
+  border: none;
+  background: transparent;
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--slate-600);
+  cursor: pointer;
+}
+
+.saas-pill.active {
+  background: var(--white);
+  color: var(--slate-900);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+.saas-body {
+  padding: 24px;
+  background: #f8fafc;
+}
+
+.bento-top {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.saas-card {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.segregated-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 3px;
+  margin: 14px 0 16px;
+}
+
+.saas-fund-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.saas-fund-item {
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.saas-ops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  height: 100%;
+}
+
+.saas-ops-tile {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.filter-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  background: var(--slate-100);
+  border: 1px solid transparent;
+  color: var(--slate-600);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--slate-900);
+  color: #ffffff;
+}
+
+/* --- OPSI C: COMMAND CENTER DARK --- */
+.cmd-shell {
+  background: #0a1210;
+  color: #e2e8f0;
+  border-radius: var(--radius-xl);
+  border: 1px solid #1c332d;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.cmd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(16, 32, 27, 0.9);
+  border-bottom: 1px solid #1c332d;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cmd-status-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cmd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  color: #6ee7b7;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.cmd-body {
+  padding: 22px 24px;
+}
+
+.cmd-funds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.cmd-card {
+  background: #101d19;
+  border: 1px solid #1e362f;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.cmd-fund-val {
+  font-size: 21px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cmd-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+}
+
+.cmd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.cmd-table th {
+  text-align: left;
+  color: #94a3b8;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 8px 10px;
+  border-bottom: 1px solid #1e362f;
+}
+
+.cmd-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+}
+
+.cmd-feed-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cmd-feed-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .design-picker { grid-template-columns: 1fr; }
+  .exec-shell { grid-template-columns: 1fr; }
+  .exec-kpi-strip, .cmd-funds { grid-template-columns: repeat(2, 1fr); }
+  .bento-top, .cmd-grid { grid-template-columns: 1fr; }
+  .fund-cards { grid-template-columns: repeat(2, 1fr); }
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-grid-2 { grid-template-columns: 1fr; }
+  .donor-layout { grid-template-columns: 1fr; }
+  .musafir-layout { grid-template-columns: 1fr; }
+  .mobile-showcase { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+}
+
+@media (max-width: 760px) {
+  .tv-body { grid-template-columns: 1fr; }
+  .tv-prayers { grid-template-columns: repeat(3, 1fr); }
+  .tv-clock-time { font-size: 40px; }
+  .fund-cards, .exec-kpi-strip, .cmd-funds, .saas-fund-mini-grid, .saas-ops-grid { grid-template-columns: 1fr; }
+  .capture-grid, .ocr-grid, .musafir-stats { grid-template-columns: 1fr; }
+}
+

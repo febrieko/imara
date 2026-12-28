@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup UI/UX — Aplikasi Manajemen Masjid Terpadu (Masjid Al Falah Gadang)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       TOP PROTOTYPE NAVIGATION BAR
+       ====================================================================== -->
+  <header class="proto-bar">
+    <div class="proto-brand">
+      <div class="proto-logo">م</div>
+      <div class="proto-title">
+        <h1>Masjid Terpadu — Mockup UI/UX</h1>
+        <p>Berbasis Syariat Islam &amp; Arsitektur Multi-Tenant</p>
+      </div>
+    </div>
+
+    <nav class="proto-tabs" aria-label="Pilih Tampilan Mockup">
+      <button class="proto-tab active" data-view="view-tv">📺 Display TV Masjid (16:9)</button>
+      <button class="proto-tab" data-view="view-takmir">🏛️ Dashboard Takmir</button>
+      <button class="proto-tab" data-view="view-donatur">💚 Portal Donatur &amp; Web</button>
+      <button class="proto-tab" data-view="view-pwa">📱 PWA Operasional</button>
+      <button class="proto-tab" data-view="view-musafir">🧳 Ramah Musafir 24 Jam</button>
+    </nav>
+
+    <div class="tenant-pill" title="Multi-Tenant Active Instance">
+      <span class="tenant-dot"></span>
+      <span>Tenant: <strong>Masjid Al Falah Gadang</strong></span>
+    </div>
+  </header>
+
+  <main class="main-stage">
+
+    <!-- ====================================================================
+         VIEW 1: DISPLAY DIGITAL MASJID (SMART SIGNAGE 16:9)
+         ==================================================================== -->
+    <section id="view-tv" class="view-section active">
+      <div class="section-header">
+        <div>
+          <h2>Display Digital Masjid (Smart Signage 16:9)</h2>
+          <p>Kiosk URL <code>display.aplikasi.com/al-falah-gadang</code> · Offline-First · Context-Aware sesuai waktu sholat</p>
+        </div>
+        <div class="tv-controls" role="group" aria-label="Simulasi Mode Display TV">
+          <button class="tv-mode-btn active" data-tv-mode="normal">Mode Normal (Carousel)</button>
+          <button class="tv-mode-btn" data-tv-mode="iqomah">Hitung Mundur Iqomah</button>
+          <button class="tv-mode-btn" data-tv-mode="khusyuk">Mode Khusyuk (Sholat)</button>
+          <button class="tv-mode-btn" data-tv-mode="live">🔴 Live Kajian</button>
+        </div>
+      </div>
+
+      <div class="tv-bezel">
+        <div class="tv-screen islamic-pattern" id="tvScreen">
+          <!-- TV Header -->
+          <div class="tv-header">
+            <div class="tv-mosque-id">
+              <div class="tv-crest">ف</div>
+              <div>
+                <div class="tv-mosque-name">MASJID AL FALAH GADANG</div>
+                <div class="tv-mosque-addr">Jl. Kolonel Sugiono, Gadang, Kota Malang · masjidalfalahgadang.com</div>
+              </div>
+            </div>
+            <div class="tv-datetime">
+              <div class="tv-hijri">15 Jumadil Akhir 1448 H <span style="opacity:.65;font-weight:500;">(±0)</span></div>
+              <div class="tv-gregorian" id="tvGregorian">Jumat, 25 Desember 2026</div>
+            </div>
+          </div>
+
+          <!-- TV Main Split-Screen Body -->
+          <div class="tv-body">
+            <!-- Left: Auto Carousel Info -->
+            <div class="tv-slide-stage">
+              <!-- Slide 1: Fund Segregation Summary -->
+              <div class="tv-slide active" data-slide="0">
+                <div>
+                  <span class="tv-slide-tag">Transparansi Keuangan Syariah · Pekanan</span>
+                  <div class="tv-slide-title">Ringkasan Saldo per Pos Dana (Terpisah)</div>
+                  <div class="tv-fund-grid">
+                    <div class="tv-fund-box">
+                      <div class="tv-fund-label">Kas Operasional / Infaq</div>
+                      <div class="tv-fund-amount">Rp 42.850.000</div>
+                      <div class="tv-fund-note">Listrik, air, marbot &amp; pemeliharaan</div>
+                    </div>
+                    <div class="tv-fund-box zakat">
+                      <div class="tv-fund-label">Dana Zakat (8 Asnaf)</div>
+                      <div class="tv-fund-amount">Rp 18.400.000</div>
+                      <div class="tv-fund-note">Tersalurkan ke 25 KK (RW 03)</div>
+                    </div>
+                    <div class="tv-fund-box wakaf">
+                      <div class="tv-fund-label">Dana Wakaf Produktif</div>
+                      <div class="tv-fund-amount">Rp 125.000.000</div>
+                      <div class="tv-fund-note">Pokok aset abadi (manfaat disalurkan)</div>
+                    </div>
+                    <div class="tv-fund-box sosial">
+                      <div class="tv-fund-label">Dana Sosial &amp; Yatim</div>
+                      <div class="tv-fund-amount">Rp 11.200.000</div>
+                      <div class="tv-fund-note">Santunan yatim &amp; tanggap darurat</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:11.5px;color:#a7f3d0;">Diperbarui otomatis dari sistem Takmir · Data mustahik dijaga privasinya</span>
+                  <div class="tv-slide-dots">
+                    <span class="tv-dot active" data-goto="0"></span>
+                    <span class="tv-dot" data-goto="1"></span>
+                    <span class="tv-dot" data-goto="2"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2: Jadwal Khutbah & Kajian -->
+              <div class="tv-slide" data-slide="1">
+                <div>
+                  <span class="tv-slide-tag">Agenda Dakwah &amp; Kajian Rutin</span>
+                  <div class="tv-slide-title">Jadwal Khutbah Jumat &amp; Kajian Pekan Ini</div>
+                  <div class="tv-fund-grid" style="margin-top:16px;">
+                    <div class="tv-fund-box">
+                      <div class="tv-fund-label">Khutbah Jumat (Hari Ini)</div>
+                      <div class="tv-fund-amount" style="font-size:17px;">Ust. Dr. H. Ahmad Fauzi, M.Ag</div>
+                      <div class="tv-fund-note">Tema: Amanah Harta &amp; Keberkahan Infaq</div>
+                    </div>
+                    <div class="tv-fund-box zakat">
+                      <div class="tv-fund-label">Kajian Ba'da Maghrib</div>
+                      <div class="tv-fund-amount" style="font-size:17px;">Ust. Muhammad Ridwan</div>
+                      <div class="tv-fund-note">Kitab Riyadhus Shalihin · Live YouTube &amp; Serambi</div>
+                    </div>
+                    <div class="tv-fund-box wakaf">
+                      <div class="tv-fund-label">Kajian Subuh Ahad</div>
+                      <div class="tv-fund-amount" style="font-size:17px;">Ust. Zainal Abidin</div>
+                      <div class="tv-fund-note">Fiqih Muamalah Kontemporer · Sarapan Bersama</div>
+                    </div>
+                    <div class="tv-fund-box sosial">
+                      <div class="tv-fund-label">TPA &amp; Tahfidz Remaja</div>
+                      <div class="tv-fund-amount" style="font-size:17px;">Senin - Jumat, 15.30 WIB</div>
+                      <div class="tv-fund-note">Ruang Kelas Lantai 2 · Gratis untuk Warga</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:11.5px;color:#a7f3d0;">Tersinkronisasi dengan kalender Khatib &amp; website masjid</span>
+                  <div class="tv-slide-dots">
+                    <span class="tv-dot" data-goto="0"></span>
+                    <span class="tv-dot active" data-goto="1"></span>
+                    <span class="tv-dot" data-goto="2"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3: Infaq QRIS Akad Jelas -->
+              <div class="tv-slide" data-slide="2">
+                <div>
+                  <span class="tv-slide-tag">Infaq &amp; Zakat Digital</span>
+                  <div class="tv-slide-title">Salurkan Infaq &amp; Zakat dengan Akad Jelas</div>
+                  <div style="display:flex;gap:20px;align-items:center;margin-top:18px;background:rgba(0,0,0,0.26);padding:18px;border-radius:12px;">
+                    <div class="qr-box" style="margin:0;flex-shrink:0;width:110px;height:110px;"></div>
+                    <div>
+                      <div style="font-size:16px;font-weight:700;color:var(--gold-400);">Scan QRIS Resmi Masjid Al Falah Gadang</div>
+                      <p style="font-size:13px;color:#e2e8f0;margin-top:6px;">Pilih peruntukan dana (Infaq Operasional, Zakat Maal, Wakaf, atau Santunan Yatim) langsung melalui halaman donasi agar akad jelas dan tercatat otomatis.</p>
+                      <div style="font-size:12px;color:#a7f3d0;margin-top:8px;">🌐 masjidalfalahgadang.com/donasi</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:11.5px;color:#a7f3d0;">Bukti donasi digital (e-receipt) terkirim otomatis</span>
+                  <div class="tv-slide-dots">
+                    <span class="tv-dot" data-goto="0"></span>
+                    <span class="tv-dot" data-goto="1"></span>
+                    <span class="tv-dot active" data-goto="2"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Big Digital Clock & Next Prayer -->
+            <div class="tv-clock-panel">
+              <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-400);font-weight:700;">
+                Waktu Lokal (WIB)
+              </div>
+              <div>
+                <div class="tv-clock-time" id="tvClock">15:16<span class="tv-clock-sec">:04</span></div>
+                <div style="font-size:11.5px;color:#94a3b8;margin-top:4px;">Koordinat Kemenag RI · Kota Malang</div>
+              </div>
+              <div class="tv-countdown-box">
+                <div class="tv-countdown-label">Menuju Adzan Ashar</div>
+                <div class="tv-countdown-val" id="tvNextCountdown">- 00:08:42</div>
+              </div>
+              <div class="tv-hadith-mini">
+                "Luruskan dan rapatkan shaf, karena lurusnya shaf termasuk kesempurnaan sholat." (HR. Bukhari &amp; Muslim)
+              </div>
+            </div>
+          </div>
+
+          <!-- TV 6 Prayer Times Strip -->
+          <div class="tv-prayers">
+            <div class="tv-prayer-card">
+              <div class="tv-prayer-name">Subuh</div>
+              <div class="tv-prayer-time">03:54</div>
+            </div>
+            <div class="tv-prayer-card">
+              <div class="tv-prayer-name">Syuruq</div>
+              <div class="tv-prayer-time">05:14</div>
+            </div>
+            <div class="tv-prayer-card">
+              <div class="tv-prayer-name">Dzuhur</div>
+              <div class="tv-prayer-time">11:36</div>
+            </div>
+            <div class="tv-prayer-card next">
+              <div class="tv-prayer-name">Ashar (Berikutnya)</div>
+              <div class="tv-prayer-time">15:25</div>
+            </div>
+            <div class="tv-prayer-card">
+              <div class="tv-prayer-name">Maghrib</div>
+              <div class="tv-prayer-time">17:51</div>
+            </div>
+            <div class="tv-prayer-card">
+              <div class="tv-prayer-name">Isya</div>
+              <div class="tv-prayer-time">19:06</div>
+            </div>
+          </div>
+
+          <!-- TV Bottom Running Text -->
+          <div class="tv-ticker">
+            <span class="tv-ticker-badge">INFO MASJID</span>
+            <div style="overflow:hidden;flex:1;">
+              <div class="tv-ticker-track">
+                Mohon menonaktifkan nada dering HP selama berada di dalam masjid &nbsp;•&nbsp; Kajian Ba'da Maghrib malam ini: Kitab Riyadhus Shalihin bersama Ust. Muhammad Ridwan &nbsp;•&nbsp; Penyaluran Zakat tahap Desember telah disalurkan kepada 25 KK di wilayah RW 03 &nbsp;•&nbsp; Jaga kebersihan tempat wudhu dan kerapian sandal.
+              </div>
+            </div>
+          </div>
+
+          <!-- OVERLAY: IQOMAH COUNTDOWN -->
+          <div class="tv-overlay iqomah islamic-pattern" id="overlayIqomah">
+            <span class="tv-slide-tag">Persiapan Sholat Berjamaah</span>
+            <div style="font-size:28px;font-weight:700;margin-top:12px;">Hitung Mundur Iqomah Ashar</div>
+            <div class="iqomah-timer" id="iqomahTimer">09:48</div>
+            <p style="max-width:560px;font-size:16px;color:#d1fae5;">
+              Silakan menunaikan sholat sunnah qobliyah, merapatkan shaf, dan mengaktifkan mode senyap pada ponsel Anda.
+            </p>
+          </div>
+
+          <!-- OVERLAY: KHUSYUK MODE -->
+          <div class="tv-overlay khusyuk" id="overlayKhusyuk">
+            <div style="font-family:var(--font-arabic);font-size:44px;color:#4b5563;margin-bottom:12px;">أَقِيمُوا الصَّلَاةَ</div>
+            <div style="font-size:24px;font-weight:700;color:#6b7280;">Luruskan &amp; Rapatkan Shaf</div>
+            <p style="font-size:14px;color:#4b5563;margin-top:8px;">
+              Layar diredupkan otomatis selama pelaksanaan sholat untuk menjaga kekhusyukan jamaah.
+            </p>
+          </div>
+
+          <!-- OVERLAY: LIVE KAJIAN -->
+          <div class="tv-overlay live" id="overlayLive">
+            <div class="tv-header" style="padding:10px 24px;">
+              <div style="font-weight:800;font-size:15px;">MASJID AL FALAH GADANG — SIARAN LANGSUNG SERAMBI &amp; LANTAI 2</div>
+              <div style="font-size:14px;font-weight:700;color:var(--gold-400);" id="tvLiveClock">15:16 WIB</div>
+            </div>
+            <div class="live-video-sim">
+              <div class="live-pill"><span class="live-dot"></span> LIVE SEKARANG · RTSP / YOUTUBE SYNC</div>
+              <div style="width:84px;height:84px;border-radius:50%;background:rgba(201,162,39,0.2);border:2px solid var(--gold-400);display:grid;place-items:center;font-size:32px;margin-bottom:14px;">🎙️</div>
+              <div style="font-size:24px;font-weight:800;">Kajian Ba'da Maghrib: Kitab Riyadhus Shalihin</div>
+              <div style="font-size:15px;color:#a7f3d0;margin-top:4px;">Pemateri: Ustadz Muhammad Ridwan · Bab Ikhlas &amp; Amanah</div>
+              <div style="margin-top:16px;font-size:12px;background:rgba(0,0,0,0.4);padding:6px 14px;border-radius:999px;color:#cbd5e1;">
+                Status Website <strong>masjidalfalahgadang.com</strong>: Otomatis menampilkan banner LIVE SEKARANG
+              </div>
+            </div>
+            <div class="tv-ticker">
+              <span class="tv-ticker-badge">LIVE KAJIAN</span>
+              <div>Siaran langsung dari ruang utama Masjid Al Falah Gadang · Jadwal Maghrib: 17:51 · Isya: 19:06</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: DASHBOARD TAKMIR (3 OPSI DESAIN PROFESIONAL)
+         ==================================================================== -->
+    <section id="view-takmir" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Dashboard Takmir &amp; Keuangan Syariah — Pilih Opsi Desain</h2>
+          <p>Bandingkan 3 konsep desain profesional untuk panel admin takmir (semua mendukung <em>Fund Segregation</em>, Privasi Mustahik, Laporan Jumat &amp; Musafir 24 Jam)</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline js-toggle-live" id="btnToggleLiveAdmin">🔴 Mulai Live Kajian</button>
+          <button class="btn btn-gold js-laporan-jumat" id="btnLaporanJumat">📄 Generate Laporan Jumat</button>
+          <button class="btn btn-primary" onclick="alert('Form Catat Transaksi: Wajib memilih Pos Dana (Operasional / Zakat / Wakaf / Sosial) agar saldo tidak pernah tercampur.')">+ Catat Transaksi</button>
+        </div>
+      </div>
+
+      <!-- DESIGN OPTION PICKER -->
+      <div class="design-picker" role="tablist" aria-label="Pilih Opsi Desain Dashboard Takmir">
+        <button type="button" class="design-opt-card active" data-takmir-opt="opt-a">
+          <div class="design-swatch swatch-a">🕌</div>
+          <div>
+            <div class="design-opt-title">Opsi A · Executive Emerald</div>
+            <div class="design-opt-desc">Sidebar hijau zamrud &amp; aksen emas, nuansa institusi Islami modern, grafik arus kas per pos dana.</div>
+          </div>
+        </button>
+
+        <button type="button" class="design-opt-card" data-takmir-opt="opt-b">
+          <div class="design-swatch swatch-b">✨</div>
+          <div>
+            <div class="design-opt-title">Opsi B · Clean Modern SaaS</div>
+            <div class="design-opt-desc">Tanpa sidebar (top-nav lapang), Bento Grid minimalis, filter mutasi instan per pos dana.</div>
+          </div>
+        </button>
+
+        <button type="button" class="design-opt-card" data-takmir-opt="opt-c">
+          <div class="design-swatch swatch-c">⚡</div>
+          <div>
+            <div class="design-opt-title">Opsi C · Command Center Dark</div>
+            <div class="design-opt-desc">Mode gelap elegan untuk pemantauan 24 jam (TV, Live Kajian, Musafir OCR &amp; Kas) nyaman di mata.</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- ==================================================================
+           OPSI A: EXECUTIVE EMERALD (KLASIK ISLAMI MODERN)
+           ================================================================== -->
+      <div id="opt-a" class="takmir-variant active">
+        <div class="exec-shell">
+          <aside class="exec-sidebar islamic-pattern">
+            <div class="exec-brand">
+              <div class="exec-brand-icon">ف</div>
+              <div>
+                <div style="font-size:13.5px;font-weight:800;color:#fff;">Al-Falah Gadang</div>
+                <div style="font-size:10.5px;color:var(--gold-400);">Panel Eksekutif Takmir</div>
+              </div>
+            </div>
+
+            <div class="exec-nav-label">Keuangan Syariah</div>
+            <div class="exec-nav-item active"><span>📊 Ringkasan Pos Dana</span></div>
+            <div class="exec-nav-item"><span>💸 Buku Kas Terpisah</span></div>
+            <div class="exec-nav-item js-laporan-jumat"><span>📄 Laporan Jumat</span><span class="badge badge-gold">Auto</span></div>
+
+            <div class="exec-nav-label">Layanan &amp; Amanah</div>
+            <div class="exec-nav-item"><span>🛡️ Data Mustahik</span><span class="badge badge-emerald">Privat</span></div>
+            <div class="exec-nav-item" onclick="document.querySelector('[data-view=view-musafir]').click();"><span>🧳 Musafir 24 Jam</span><span class="badge badge-gold">2 Aktif</span></div>
+            <div class="exec-nav-item"><span>📅 Jadwal Khatib</span></div>
+            <div class="exec-nav-item"><span>🧹 Checklist Marbot</span><span style="font-size:11px;color:#6ee7b7;">4/5</span></div>
+
+            <div class="exec-nav-label">Integrasi</div>
+            <div class="exec-nav-item" onclick="document.querySelector('[data-view=view-tv]').click();"><span>📺 Smart Signage TV</span></div>
+            <div class="exec-nav-item"><span>🌐 Website Masjid</span></div>
+
+            <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);font-size:11.5px;color:#a7f3d0;">
+              <div><strong>H. Abdullah Syukur</strong></div>
+              <div style="opacity:.75;">Ketua Takmir · ID AFG-MLG-01</div>
+            </div>
+          </aside>
+
+          <div class="exec-main">
+            <div class="exec-topbar">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--emerald-700);text-transform:uppercase;letter-spacing:.06em;">Jumat, 25 Desember 2026 · 15 Jumadil Akhir 1448 H</div>
+                <h3 style="font-size:20px;font-weight:800;color:var(--emerald-950);margin-top:2px;">Assalamu'alaikum, Pengurus Takmir</h3>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span class="badge badge-emerald">● TV Serambi Online</span>
+                <span class="badge badge-gold">● 2 Musafir Singgah</span>
+                <span class="badge badge-slate">● 3 Verifikasi Mustahik</span>
+              </div>
+            </div>
+
+            <!-- 4 Segregated Fund Cards -->
+            <div class="exec-kpi-strip">
+              <div class="exec-fund-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:12px;font-weight:700;color:var(--slate-500);">Kas Operasional</span>
+                  <span class="badge badge-emerald">+12%</span>
+                </div>
+                <div style="font-size:21px;font-weight:800;color:var(--slate-900);margin-top:6px;">Rp 42.850.000</div>
+                <div class="mini-progress"><div class="mini-progress-bar" style="width:74%;"></div></div>
+                <div style="font-size:11px;color:var(--slate-500);margin-top:6px;">Listrik, air, marbot &amp; pemeliharaan</div>
+              </div>
+
+              <div class="exec-fund-card zakat">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:12px;font-weight:700;color:var(--slate-500);">Dana Zakat (8 Asnaf)</span>
+                  <span class="badge badge-gold">Terkunci</span>
+                </div>
+                <div style="font-size:21px;font-weight:800;color:var(--slate-900);margin-top:6px;">Rp 18.400.000</div>
+                <div class="mini-progress"><div class="mini-progress-bar" style="width:62%;background:var(--gold-500);"></div></div>
+                <div style="font-size:11px;color:var(--slate-500);margin-top:6px;">Tersalurkan ke 25 KK (RW 03)</div>
+              </div>
+
+              <div class="exec-fund-card wakaf">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:12px;font-weight:700;color:var(--slate-500);">Wakaf Produktif</span>
+                  <span class="badge badge-blue">Pokok Abadi</span>
+                </div>
+                <div style="font-size:21px;font-weight:800;color:var(--slate-900);margin-top:6px;">Rp 125.000.000</div>
+                <div class="mini-progress"><div class="mini-progress-bar" style="width:100%;background:var(--blue-600);"></div></div>
+                <div style="font-size:11px;color:var(--slate-500);margin-top:6px;">Pokok aset dijaga tetap utuh</div>
+              </div>
+
+              <div class="exec-fund-card sosial">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:12px;font-weight:700;color:var(--slate-500);">Dana Sosial &amp; Yatim</span>
+                  <span class="badge badge-purple">Tematik</span>
+                </div>
+                <div style="font-size:21px;font-weight:800;color:var(--slate-900);margin-top:6px;">Rp 11.200.000</div>
+                <div class="mini-progress"><div class="mini-progress-bar" style="width:48%;background:var(--purple-600);"></div></div>
+                <div style="font-size:11px;color:var(--slate-500);margin-top:6px;">14 anak yatim binaan rutin</div>
+              </div>
+            </div>
+
+            <div class="admin-grid-2">
+              <!-- Visual Bar Chart + Recent Transactions -->
+              <div class="card">
+                <div class="card-head">
+                  <h3>Mutasi Terbaru per Pos Dana</h3>
+                  <span class="badge badge-slate">Sinkron Web &amp; TV</span>
+                </div>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Tanggal</th>
+                      <th>Pos Akad</th>
+                      <th>Keterangan</th>
+                      <th>Nominal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>25 Des</td>
+                      <td><span class="badge badge-emerald">Operasional</span></td>
+                      <td>QRIS Kotak Jumat (Auto)</td>
+                      <td class="amount-in">+ Rp 4.650.000</td>
+                    </tr>
+                    <tr>
+                      <td>24 Des</td>
+                      <td><span class="badge badge-gold">Zakat Maal</span></td>
+                      <td>Penyaluran 25 KK RW 03 (Agregat)</td>
+                      <td class="amount-out">- Rp 7.500.000</td>
+                    </tr>
+                    <tr>
+                      <td>23 Des</td>
+                      <td><span class="badge badge-emerald">Operasional</span></td>
+                      <td>Listrik &amp; PDAM Desember</td>
+                      <td class="amount-out">- Rp 1.820.000</td>
+                    </tr>
+                    <tr>
+                      <td>22 Des</td>
+                      <td><span class="badge badge-purple">Dana Sosial</span></td>
+                      <td>Santunan Yatim (Hamba Allah)</td>
+                      <td class="amount-in">+ Rp 2.000.000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Weekly Cashflow Chart & Privacy Shield -->
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div class="card">
+                  <div class="card-head" style="margin-bottom:8px;">
+                    <h3>Arus Masuk Pekanan (Des)</h3>
+                    <span style="font-size:11.5px;color:var(--slate-500);">Per Pos Dana</span>
+                  </div>
+                  <div class="chart-bars">
+                    <div class="chart-col">
+                      <span style="font-size:11px;font-weight:700;">4,6 jt</span>
+                      <div class="chart-bar" style="height:82%;background:var(--emerald-700);"></div>
+                      <span style="font-size:11px;color:var(--slate-500);">Infaq</span>
+                    </div>
+                    <div class="chart-col">
+                      <span style="font-size:11px;font-weight:700;">3,2 jt</span>
+                      <div class="chart-bar" style="height:58%;background:var(--gold-500);"></div>
+                      <span style="font-size:11px;color:var(--slate-500);">Zakat</span>
+                    </div>
+                    <div class="chart-col">
+                      <span style="font-size:11px;font-weight:700;">5,0 jt</span>
+                      <div class="chart-bar" style="height:90%;background:var(--blue-600);"></div>
+                      <span style="font-size:11px;color:var(--slate-500);">Wakaf</span>
+                    </div>
+                    <div class="chart-col">
+                      <span style="font-size:11px;font-weight:700;">2,0 jt</span>
+                      <div class="chart-bar" style="height:38%;background:var(--purple-600);"></div>
+                      <span style="font-size:11px;color:var(--slate-500);">Sosial</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card" style="background:var(--emerald-50);border-color:var(--emerald-100);">
+                  <div style="font-size:13px;font-weight:800;color:var(--emerald-950);">🛡️ Privasi Mustahik &amp; Musafir Aktif</div>
+                  <p style="font-size:12px;color:var(--emerald-800);margin-top:4px;">
+                    Data identitas mustahik &amp; foto KTP musafir terenkripsi. Publikasi website/TV otomatis menggunakan angka agregat.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           OPSI B: CLEAN MODERN SAAS (MINIMALIS & BENTO GRID)
+           ================================================================== -->
+      <div id="opt-b" class="takmir-variant">
+        <div class="saas-shell">
+          <div class="saas-topnav">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:var(--slate-900);color:#fff;display:grid;place-items:center;font-weight:800;">AF</div>
+              <div>
+                <div style="font-size:14px;font-weight:800;color:var(--slate-900);">Masjid Al-Falah Gadang</div>
+                <div style="font-size:11px;color:var(--slate-500);">Workspace Takmir · Multi-Tenant</div>
+              </div>
+            </div>
+
+            <div class="saas-nav-pills">
+              <button type="button" class="saas-pill active">Ringkasan</button>
+              <button type="button" class="saas-pill">Buku Kas</button>
+              <button type="button" class="saas-pill">Mustahik</button>
+              <button type="button" class="saas-pill" onclick="document.querySelector('[data-view=view-musafir]').click();">Musafir 24J</button>
+              <button type="button" class="saas-pill" onclick="document.querySelector('[data-view=view-tv]').click();">Display TV</button>
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="btn btn-outline btn-sm js-laporan-jumat">Laporan Jumat</button>
+              <button type="button" class="btn btn-primary btn-sm" style="background:var(--slate-900);" onclick="alert('Catat Transaksi Baru')">+ Transaksi</button>
+            </div>
+          </div>
+
+          <div class="saas-body">
+            <!-- Bento Top Grid -->
+            <div class="bento-top">
+              <!-- Featured Fund Segregation Card -->
+              <div class="saas-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+                  <div>
+                    <span style="font-size:11.5px;font-weight:700;color:var(--slate-500);text-transform:uppercase;letter-spacing:.05em;">Pemisahan Pos Dana Syariat (Tidak Digabung)</span>
+                    <div style="font-size:22px;font-weight:800;color:var(--slate-900);margin-top:2px;">4 Buku Kas Terpisah Aktif</div>
+                  </div>
+                  <span class="badge badge-emerald">✓ Bebas Campur Akad</span>
+                </div>
+
+                <!-- Segmented Visual Bar -->
+                <div class="segregated-bar" title="Proporsi per Pos Dana Terpisah">
+                  <div style="width:22%;background:var(--emerald-600);"></div>
+                  <div style="width:10%;background:var(--gold-500);"></div>
+                  <div style="width:62%;background:var(--blue-600);"></div>
+                  <div style="width:6%;background:var(--purple-600);"></div>
+                </div>
+
+                <div class="saas-fund-mini-grid">
+                  <div class="saas-fund-item">
+                    <div>
+                      <div style="font-size:11.5px;color:var(--slate-500);font-weight:600;">🟢 Kas Operasional / Infaq</div>
+                      <div style="font-size:17px;font-weight:800;color:var(--slate-900);">Rp 42.850.000</div>
+                    </div>
+                    <span class="badge badge-emerald">Operasional</span>
+                  </div>
+                  <div class="saas-fund-item">
+                    <div>
+                      <div style="font-size:11.5px;color:var(--slate-500);font-weight:600;">🟡 Dana Zakat (8 Asnaf)</div>
+                      <div style="font-size:17px;font-weight:800;color:var(--slate-900);">Rp 18.400.000</div>
+                    </div>
+                    <span class="badge badge-gold">8 Asnaf</span>
+                  </div>
+                  <div class="saas-fund-item">
+                    <div>
+                      <div style="font-size:11.5px;color:var(--slate-500);font-weight:600;">🔵 Wakaf Produktif</div>
+                      <div style="font-size:17px;font-weight:800;color:var(--slate-900);">Rp 125.000.000</div>
+                    </div>
+                    <span class="badge badge-blue">Pokok Abadi</span>
+                  </div>
+                  <div class="saas-fund-item">
+                    <div>
+                      <div style="font-size:11.5px;color:var(--slate-500);font-weight:600;">🟣 Dana Sosial &amp; Yatim</div>
+                      <div style="font-size:17px;font-weight:800;color:var(--slate-900);">Rp 11.200.000</div>
+                    </div>
+                    <span class="badge badge-purple">Tematik</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 Compact Operational Bento Tiles -->
+              <div class="saas-ops-grid">
+                <div class="saas-ops-tile">
+                  <div style="font-size:12px;color:var(--slate-500);font-weight:600;">🧳 Musafir 24 Jam</div>
+                  <div style="font-size:26px;font-weight:800;color:var(--slate-900);">2 <span style="font-size:13px;font-weight:600;color:var(--slate-500);">Aktif</span></div>
+                  <div style="font-size:11.5px;color:var(--emerald-700);font-weight:600;">142 singgah bln ini →</div>
+                </div>
+
+                <div class="saas-ops-tile">
+                  <div style="font-size:12px;color:var(--slate-500);font-weight:600;">🛡️ Verifikasi Mustahik</div>
+                  <div style="font-size:26px;font-weight:800;color:var(--slate-900);">3 <span style="font-size:13px;font-weight:600;color:var(--slate-500);">Antrean</span></div>
+                  <div style="font-size:11.5px;color:var(--slate-500);">Data privat terenkripsi</div>
+                </div>
+
+                <div class="saas-ops-tile">
+                  <div style="font-size:12px;color:var(--slate-500);font-weight:600;">🧹 Checklist Marbot</div>
+                  <div style="font-size:26px;font-weight:800;color:var(--slate-900);">80%</div>
+                  <div style="font-size:11.5px;color:var(--slate-500);">4 dari 5 tugas Jumat</div>
+                </div>
+
+                <div class="saas-ops-tile">
+                  <div style="font-size:12px;color:var(--slate-500);font-weight:600;">📺 Live &amp; Smart TV</div>
+                  <div style="font-size:15px;font-weight:800;color:var(--emerald-700);margin:6px 0;">Tersinkronisasi</div>
+                  <button type="button" class="btn btn-outline btn-sm js-toggle-live" style="width:100%;">🔴 Mulai Live</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filterable Modern Ledger Table -->
+            <div class="saas-card">
+              <div class="card-head" style="flex-wrap:wrap;">
+                <h3>Buku Kas &amp; Mutasi Terbaru</h3>
+                <div class="filter-chips" id="saasFilterChips">
+                  <button type="button" class="filter-chip active" data-pos="all">Semua Pos</button>
+                  <button type="button" class="filter-chip" data-pos="operasional">Operasional</button>
+                  <button type="button" class="filter-chip" data-pos="zakat">Zakat</button>
+                  <button type="button" class="filter-chip" data-pos="wakaf">Wakaf</button>
+                  <button type="button" class="filter-chip" data-pos="sosial">Sosial</button>
+                </div>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Pos Dana</th>
+                    <th>Uraian Transaksi</th>
+                    <th>Kanal</th>
+                    <th>Nominal</th>
+                  </tr>
+                </thead>
+                <tbody id="saasTxBody">
+                  <tr data-pos="operasional">
+                    <td>25 Des 2026</td>
+                    <td><span class="badge badge-emerald">Infaq Operasional</span></td>
+                    <td>QRIS Kotak Jumat Pekan IV</td>
+                    <td>QRIS Auto</td>
+                    <td class="amount-in">+ Rp 4.650.000</td>
+                  </tr>
+                  <tr data-pos="zakat">
+                    <td>24 Des 2026</td>
+                    <td><span class="badge badge-gold">Zakat Maal</span></td>
+                    <td>Penyaluran Zakat 25 KK Wilayah RW 03 (Agregat)</td>
+                    <td>Tunai / Kupon QR</td>
+                    <td class="amount-out">- Rp 7.500.000</td>
+                  </tr>
+                  <tr data-pos="wakaf">
+                    <td>23 Des 2026</td>
+                    <td><span class="badge badge-blue">Wakaf Produktif</span></td>
+                    <td>Setoran Wakaf Tunai Perluasan Area Musafir</td>
+                    <td>Transfer Bank Syariah</td>
+                    <td class="amount-in">+ Rp 5.000.000</td>
+                  </tr>
+                  <tr data-pos="operasional">
+                    <td>23 Des 2026</td>
+                    <td><span class="badge badge-emerald">Infaq Operasional</span></td>
+                    <td>Tagihan Listrik &amp; PDAM Bulan Desember</td>
+                    <td>Transfer</td>
+                    <td class="amount-out">- Rp 1.820.000</td>
+                  </tr>
+                  <tr data-pos="sosial">
+                    <td>22 Des 2026</td>
+                    <td><span class="badge badge-purple">Dana Sosial</span></td>
+                    <td>Donasi Santunan Anak Yatim (Hamba Allah)</td>
+                    <td>QRIS Web</td>
+                    <td class="amount-in">+ Rp 2.000.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           OPSI C: COMMAND CENTER DARK (OPERASIONAL 24 JAM)
+           ================================================================== -->
+      <div id="opt-c" class="takmir-variant">
+        <div class="cmd-shell islamic-pattern">
+          <div class="cmd-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:38px;height:38px;border-radius:10px;background:rgba(201,162,39,0.18);border:1px solid var(--gold-500);color:var(--gold-400);display:grid;place-items:center;font-weight:800;">⚡</div>
+              <div>
+                <div style="font-size:15px;font-weight:800;color:#fff;">Command Center 24 Jam — Masjid Al-Falah Gadang</div>
+                <div style="font-size:11.5px;color:#94a3b8;">Pusat Kendali Keuangan Syariah, Smart Signage TV &amp; Layanan Musafir 24 Jam</div>
+              </div>
+            </div>
+
+            <div class="cmd-status-strip">
+              <span class="cmd-pill">● TV Display: Online</span>
+              <span class="cmd-pill">● Website Sync: Aktif</span>
+              <span class="cmd-pill" style="border-color:rgba(226,193,90,0.4);color:var(--gold-400);background:rgba(201,162,39,0.1);">● Kios Musafir OCR: 24J</span>
+            </div>
+          </div>
+
+          <div class="cmd-body">
+            <!-- 4 Luminous Fund Cards -->
+            <div class="cmd-funds">
+              <div class="cmd-card" style="border-left:3px solid #34d399;">
+                <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;">Kas Operasional / Infaq</div>
+                <div class="cmd-fund-val">Rp 42.850.000</div>
+                <div style="font-size:11px;color:#6ee7b7;margin-top:4px;">+Rp 4,65 jt pekan ini</div>
+              </div>
+
+              <div class="cmd-card" style="border-left:3px solid var(--gold-400);">
+                <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;">Dana Zakat (8 Asnaf)</div>
+                <div class="cmd-fund-val">Rp 18.400.000</div>
+                <div style="font-size:11px;color:var(--gold-400);margin-top:4px;">Terkunci khusus 8 asnaf</div>
+              </div>
+
+              <div class="cmd-card" style="border-left:3px solid #60a5fa;">
+                <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;">Wakaf Produktif</div>
+                <div class="cmd-fund-val">Rp 125.000.000</div>
+                <div style="font-size:11px;color:#93c5fd;margin-top:4px;">Pokok aset abadi</div>
+              </div>
+
+              <div class="cmd-card" style="border-left:3px solid #c084fc;">
+                <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;">Dana Sosial &amp; Yatim</div>
+                <div class="cmd-fund-val">Rp 11.200.000</div>
+                <div style="font-size:11px;color:#d8b4fe;margin-top:4px;">Program yatim &amp; darurat</div>
+              </div>
+            </div>
+
+            <div class="cmd-grid">
+              <!-- Dark Financial Ledger -->
+              <div class="cmd-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <h3 style="font-size:14.5px;font-weight:800;color:#fff;">Mutasi Real-Time per Pos Akad</h3>
+                  <button type="button" class="btn btn-gold btn-sm js-laporan-jumat">📄 Laporan Jumat</button>
+                </div>
+                <table class="cmd-table">
+                  <thead>
+                    <tr>
+                      <th>Waktu</th>
+                      <th>Pos Dana</th>
+                      <th>Keterangan</th>
+                      <th>Nominal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>25 Des</td>
+                      <td style="color:#6ee7b7;font-weight:700;">Operasional</td>
+                      <td>QRIS Kotak Jumat (Auto)</td>
+                      <td style="color:#34d399;font-weight:700;">+ Rp 4.650.000</td>
+                    </tr>
+                    <tr>
+                      <td>24 Des</td>
+                      <td style="color:var(--gold-400);font-weight:700;">Zakat Maal</td>
+                      <td>Penyaluran 25 KK RW 03</td>
+                      <td style="color:#fb7185;font-weight:700;">- Rp 7.500.000</td>
+                    </tr>
+                    <tr>
+                      <td>23 Des</td>
+                      <td style="color:#93c5fd;font-weight:700;">Wakaf</td>
+                      <td>Wakaf Tunai Area Musafir</td>
+                      <td style="color:#34d399;font-weight:700;">+ Rp 5.000.000</td>
+                    </tr>
+                    <tr>
+                      <td>22 Des</td>
+                      <td style="color:#d8b4fe;font-weight:700;">Dana Sosial</td>
+                      <td>Santunan Yatim (QRIS Web)</td>
+                      <td style="color:#34d399;font-weight:700;">+ Rp 2.000.000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Live 24-Hour Operational Telemetry Feed -->
+              <div class="cmd-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <h3 style="font-size:14.5px;font-weight:800;color:#fff;">Aktivitas Operasional 24 Jam</h3>
+                  <button type="button" class="btn btn-danger btn-sm js-toggle-live">🔴 Live Kajian</button>
+                </div>
+
+                <div class="cmd-feed-item">
+                  <span class="cmd-feed-dot"></span>
+                  <div>
+                    <div style="font-size:12.5px;font-weight:700;color:#fff;">Check-In Musafir (OCR KTP + Wajah)</div>
+                    <div style="font-size:11.5px;color:#94a3b8;">Fajar Nugroho (Sleman) · Istirahat Singkat · 13:15 WIB</div>
+                  </div>
+                </div>
+
+                <div class="cmd-feed-item">
+                  <span class="cmd-feed-dot" style="background:var(--gold-400);box-shadow:0 0 8px var(--gold-400);"></span>
+                  <div>
+                    <div style="font-size:12.5px;font-weight:700;color:#fff;">Checklist Marbot Jumat (4/5 Selesai)</div>
+                    <div style="font-size:11.5px;color:#94a3b8;">Tempat wudhu, karpet utama &amp; sound system siap</div>
+                  </div>
+                </div>
+
+                <div class="cmd-feed-item" style="border-bottom:none;">
+                  <span class="cmd-feed-dot" style="background:#60a5fa;box-shadow:0 0 8px #60a5fa;"></span>
+                  <div>
+                    <div style="font-size:12.5px;font-weight:700;color:#fff;">Privasi Data Mustahik &amp; Musafir</div>
+                    <div style="font-size:11.5px;color:#94a3b8;">Enkripsi AES-256 aktif · 0 kebocoran data publik</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: PORTAL DONATUR & WEBSITE MASJID
+         ==================================================================== -->
+    <section id="view-donatur" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Portal Donatur &amp; Integrasi Website Masjid</h2>
+          <p>Widget terintegrasi di <code>masjidalfalahgadang.com</code> · Akad tegas bebas gharar · Kalkulator Zakat &amp; E-Receipt</p>
+        </div>
+      </div>
+
+      <div class="donor-layout">
+        <!-- Left: Donation Form with Clear Akad -->
+        <div>
+          <div class="web-hero islamic-pattern">
+            <div class="web-live-banner"><span class="live-dot"></span> LIVE SEKARANG: Kajian Kitab Riyadhus Shalihin</div>
+            <h3 style="font-size:21px;font-weight:800;">Salurkan Infaq, Zakat &amp; Wakaf Terbaik Anda</h3>
+            <p style="font-size:13px;color:#d1fae5;margin-top:4px;">
+              Setiap rupiah dicatat terpisah sesuai akad syariat dan dilaporkan secara transparan tanpa membuka aib penerima manfaat.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>1. Pilih Pos Dana &amp; Akad Donasi</h3>
+              <span class="badge badge-emerald">Bebas Gharar</span>
+            </div>
+
+            <div class="akad-options" id="akadOptions">
+              <div class="akad-opt active" data-akad="Infaq Operasional Masjid">
+                <div class="akad-opt-title">🕌 Infaq Operasional</div>
+                <div class="akad-opt-desc">Listrik, air, kebersihan &amp; kemakmuran masjid</div>
+              </div>
+              <div class="akad-opt" data-akad="Zakat Maal (8 Asnaf)">
+                <div class="akad-opt-title">🌾 Zakat Maal / Profesi</div>
+                <div class="akad-opt-desc">Khusus disalurkan kepada 8 asnaf mustahik</div>
+              </div>
+              <div class="akad-opt" data-akad="Wakaf Produktif Masjid">
+                <div class="akad-opt-title">🏛️ Wakaf Produktif</div>
+                <div class="akad-opt-desc">Pokok harta abadi, manfaat untuk umat</div>
+              </div>
+              <div class="akad-opt" data-akad="Dana Sosial & Santunan Yatim">
+                <div class="akad-opt-title">🤝 Santunan Yatim &amp; Sosial</div>
+                <div class="akad-opt-desc">Bantuan anak yatim &amp; warga membutuhkan</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="donasiNominal">2. Nominal Donasi (Rp)</label>
+              <input type="number" id="donasiNominal" class="form-input" value="100000" min="10000" step="10000" />
+              <div class="nominal-chips">
+                <button type="button" class="chip" data-val="50000">Rp 50.000</button>
+                <button type="button" class="chip active" data-val="100000">Rp 100.000</button>
+                <button type="button" class="chip" data-val="250000">Rp 250.000</button>
+                <button type="button" class="chip" data-val="500000">Rp 500.000</button>
+              </div>
+            </div>
+
+            <!-- Transparent Payment Gateway Fee -->
+            <div class="fee-box">
+              <div style="font-weight:700;margin-bottom:6px;">Transparansi Biaya Admin Payment Gateway (QRIS 0,7%)</div>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:4px;">
+                <input type="radio" name="feeMode" value="donor" checked />
+                <span>Saya tanggung biaya admin (<strong id="feeAmountLabel">Rp 700</strong>) agar donasi diterima utuh 100%</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="radio" name="feeMode" value="deduct" />
+                <span>Dipotong dari nominal donasi</span>
+              </label>
+              <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--cream-200);display:flex;justify-content:space-between;font-weight:800;color:var(--emerald-900);">
+                <span>Total Bayar via QRIS:</span>
+                <span id="totalBayarLabel">Rp 100.700</span>
+              </div>
+            </div>
+
+            <!-- Explicit Akad Declaration -->
+            <div class="akad-declaration">
+              <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;">
+                <input type="checkbox" id="akadCheck" checked style="margin-top:3px;" />
+                <span><strong>Ikrar Akad:</strong> Saya meniatkan dana ini sebagai <strong id="selectedAkadText">Infaq Operasional Masjid</strong> untuk dikelola secara amanah oleh Takmir Masjid Al Falah Gadang.</span>
+              </label>
+            </div>
+
+            <button class="btn btn-primary" id="btnBayarQris" style="width:100%;padding:12px;font-size:14.5px;">
+              Lanjutkan Pembayaran QRIS &amp; Dapatkan E-Receipt
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Zakat Calculator & Impact Report -->
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="card">
+            <div class="card-head">
+              <h3>🧮 Kalkulator Zakat Profesi</h3>
+              <span class="badge badge-gold">2,5%</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="zakatIncome">Penghasilan Bersih per Bulan (Rp)</label>
+              <input type="number" id="zakatIncome" class="form-input" value="8000000" step="500000" />
+            </div>
+            <div style="background:var(--emerald-50);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:11.5px;color:var(--emerald-800);font-weight:700;">Estimasi Zakat / Bulan</div>
+                <div style="font-size:20px;font-weight:800;color:var(--emerald-950);" id="zakatResult">Rp 200.000</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnUseZakat">Gunakan Nominal</button>
+            </div>
+            <p style="font-size:11.5px;color:var(--slate-500);margin-top:8px;">
+              Nisab setara 85 gram emas per tahun (mengacu ketentuan BAZNAS RI).
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>📊 Laporan Penyaluran (Impact Report)</h3>
+              <span class="badge badge-emerald">Terverifikasi</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+              <div style="padding:10px;background:var(--cream-50);border-radius:10px;border:1px solid var(--cream-200);">
+                <div style="font-weight:700;color:var(--emerald-900);">Penyaluran Zakat Desember 2026</div>
+                <div style="color:var(--slate-600);margin-top:2px;">Tersalurkan kepada <strong>25 kepala keluarga</strong> di wilayah RW 03 Gadang senilai Rp 7.500.000.</div>
+              </div>
+              <div style="padding:10px;background:var(--cream-50);border-radius:10px;border:1px solid var(--cream-200);">
+                <div style="font-weight:700;color:var(--emerald-900);">Santunan Yatim Pekanan</div>
+                <div style="color:var(--slate-600);margin-top:2px;">Tersalurkan kepada <strong>14 anak yatim</strong> binaan masjid untuk kebutuhan sekolah.</div>
+              </div>
+            </div>
+            <div class="privacy-card">
+              <div style="font-size:12px;font-weight:700;color:var(--emerald-900);">🛡️ Prinsip Hifdzul 'Irdh (Menjaga Martabat)</div>
+              <div style="font-size:12px;color:var(--emerald-800);margin-top:2px;">
+                Demi menjaga kehormatan penerima manfaat, daftar nama &amp; foto mustahik tidak dipublikasikan secara terbuka.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: PWA OPERASIONAL (MARBOT, KHATIB, MUSTAHIK)
+         ==================================================================== -->
+    <section id="view-pwa" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Aplikasi Ringan PWA per Peran (Mobile-First)</h2>
+          <p>Dapat diakses langsung dari browser HP tanpa instalasi berat — dirancang ramah untuk marbot, khatib, dan mustahik</p>
+        </div>
+      </div>
+
+      <div class="mobile-showcase">
+        <!-- PHONE 1: MARBOT -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-appbar">
+              <div class="phone-role">PWA · Peran Marbot</div>
+              <div class="phone-title">Checklist Harian Masjid</div>
+              <div style="font-size:11.5px;color:#a7f3d0;margin-top:2px;">Piket: Pak Ahmad · Jumat, 25 Des</div>
+            </div>
+            <div class="phone-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12.5px;font-weight:700;color:var(--slate-700);">Tugas Kebersihan &amp; Fasilitas</span>
+                <span class="badge badge-emerald" id="marbotProgress">3 / 5 Selesai</span>
+              </div>
+
+              <label class="check-item done"><input type="checkbox" checked class="marbot-chk" /> <span>Bersihkan area tempat wudhu &amp; toilet</span></label>
+              <label class="check-item done"><input type="checkbox" checked class="marbot-chk" /> <span>Vacuum karpet ruang sholat utama</span></label>
+              <label class="check-item done"><input type="checkbox" checked class="marbot-chk" /> <span>Cek mikrofon mimbar &amp; sound system</span></label>
+              <label class="check-item"><input type="checkbox" class="marbot-chk" /> <span>Nyalakan AC 30 menit sebelum Jumat</span></label>
+              <label class="check-item"><input type="checkbox" class="marbot-chk" /> <span>Cek lampu teras &amp; display TV serambi</span></label>
+
+              <div style="margin-top:auto;padding-top:12px;">
+                <button class="btn btn-outline" style="width:100%;border-color:var(--rose-600);color:var(--rose-600);" onclick="alert('Fitur Lapor Kerusakan: Unggah foto kerusakan aset + keterangan untuk langsung diteruskan ke Dashboard Takmir.')">
+                  📸 Lapor Kerusakan Aset ke Takmir
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHONE 2: KHATIB / IMAM -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-appbar khatib">
+              <div class="phone-role">PWA · Peran Khatib / Ustadz</div>
+              <div class="phone-title">Jadwal Khutbah &amp; Kajian</div>
+              <div style="font-size:11.5px;color:#bfdbfe;margin-top:2px;">Ust. Dr. H. Ahmad Fauzi, M.Ag</div>
+            </div>
+            <div class="phone-body">
+              <div style="background:var(--white);border:1px solid var(--slate-200);border-left:4px solid var(--gold-500);border-radius:12px;padding:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="badge badge-gold">HARI INI · JUMAT</span>
+                  <span style="font-size:11px;color:var(--emerald-700);font-weight:700;">✓ Pengingat WA H-1</span>
+                </div>
+                <div style="font-size:15px;font-weight:800;margin-top:6px;">Khutbah &amp; Imam Jumat</div>
+                <div style="font-size:12px;color:var(--slate-600);margin-top:2px;">Masjid Al Falah Gadang · 11.36 WIB</div>
+                <div style="font-size:12px;color:var(--slate-700);margin-top:6px;"><strong>Tema:</strong> Amanah Harta &amp; Keberkahan Infaq</div>
+                <button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;" onclick="alert('Ringkasan materi khutbah akan dipublikasikan di website masjid setelah sholat Jumat.')">
+                  📤 Unggah Ringkasan Materi
+                </button>
+              </div>
+
+              <div style="background:var(--white);border:1px solid var(--slate-200);border-radius:12px;padding:12px;">
+                <div style="font-size:12.5px;font-weight:700;color:var(--slate-800);">Transparansi Transport / Ujroh</div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px;color:var(--slate-600);">
+                  <span>Khutbah 11 Des 2026</span>
+                  <span class="badge badge-emerald">Tercatat &amp; Diterima</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px;color:var(--slate-600);">
+                  <span>Khutbah 25 Des 2026</span>
+                  <span class="badge badge-slate">Terjadwal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHONE 3: MUSTAHIK (PRIVAT) -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-appbar mustahik">
+              <div class="phone-role">PWA · Layanan Mustahik (Privat)</div>
+              <div class="phone-title">Kupon Bantuan Bermartabat</div>
+              <div style="font-size:11.5px;color:#ddd6fe;margin-top:2px;">Data Anda dilindungi &amp; tidak dipublikasikan</div>
+            </div>
+            <div class="phone-body">
+              <div style="background:var(--emerald-50);border:1px solid var(--emerald-100);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--emerald-900);">
+                <strong>Status Verifikasi:</strong> Disetujui Takmir · Program Zakat Bulanan (Desember 2026)
+              </div>
+
+              <div class="qr-coupon">
+                <div style="font-size:11.5px;font-weight:700;color:var(--emerald-800);text-transform:uppercase;">Kupon QR Pengambilan Bantuan</div>
+                <div class="qr-box"></div>
+                <div style="font-size:14px;font-weight:800;color:var(--slate-900);">Kode: AFG-ZKT-025</div>
+                <div style="font-size:12px;color:var(--slate-600);margin-top:4px;">
+                  Jadwal: Sabtu, 26 Des · 09.00 - 10.30 WIB<br />
+                  Lokasi: Ruang Layanan Zakat (Pintu Timur)
+                </div>
+              </div>
+
+              <button class="btn btn-outline btn-sm" style="width:100%;margin-top:auto;" onclick="alert('Formulir pengajuan bantuan bersifat privat dan hanya dibaca oleh tim verifikasi zakat takmir.')">
+                + Ajukan Bantuan Baru (Privat)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: MASJID RAMAH MUSAFIR 24 JAM (OCR IDENTITAS & FOTO WAJAH)
+         ==================================================================== -->
+    <section id="view-musafir" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>Masjid Al-Falah Ramah Musafir — Buka 24 Jam</h2>
+          <p>Buku tamu digital dengan <strong>OCR Foto Identitas (e-KTP/SIM/Paspor)</strong> &amp; <strong>Foto Wajah</strong> untuk keamanan serta arsip laporan</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-gold" id="btnExportMusafir">📄 Ekspor Laporan Musafir (PDF/Excel)</button>
+        </div>
+      </div>
+
+      <div class="musafir-hero islamic-pattern">
+        <div>
+          <span class="badge badge-gold" style="margin-bottom:8px;">PROGRAM UNGGULAN · BUKA 24 JAM</span>
+          <h3 style="font-size:20px;font-weight:800;">Silakan Singgah untuk Beribadah, Beristirahat &amp; Menginap</h3>
+          <p style="font-size:13px;color:#d1fae5;margin-top:4px;">
+            Masjid Al-Falah Gadang, Kota Malang terbuka 24 jam bagi musafir. Registrasi cepat cukup foto KTP &amp; foto wajah (data biodata dibaca otomatis oleh sistem).
+          </p>
+        </div>
+        <div style="text-align:right;font-size:12px;color:#a7f3d0;">
+          <div>🔐 Enkripsi Data Pribadi Aktif</div>
+          <div style="margin-top:4px;">📋 Arsip Riwayat Siap Laporan</div>
+        </div>
+      </div>
+
+      <div class="musafir-layout">
+        <!-- Left: Check-In Form with OCR ID & Face Capture -->
+        <div class="card">
+          <div class="card-head">
+            <h3>Registrasi Check-In Musafir (Kios / Petugas Jaga)</h3>
+            <span class="badge badge-emerald">OCR Otomatis</span>
+          </div>
+
+          <div class="capture-grid">
+            <!-- ID Card OCR Capture -->
+            <div class="capture-box" id="ktpCaptureBox">
+              <div style="font-size:11px;font-weight:700;color:var(--gold-400);text-transform:uppercase;">1. Foto Identitas (e-KTP / SIM)</div>
+              <div class="ktp-frame" id="ktpFrame">
+                <div class="scan-laser"></div>
+                <div id="ktpPreviewText" style="font-size:12px;color:#cbd5e1;">
+                  🪪 Posisikan KTP / SIM di dalam bingkai<br/>
+                  <span style="font-size:11px;color:#94a3b8;">Sistem membaca NIK, Nama &amp; Alamat otomatis</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" id="btnScanKtp" style="width:100%;">
+                📷 Foto &amp; Baca OCR Otomatis
+              </button>
+            </div>
+
+            <!-- Live Face Capture -->
+            <div class="capture-box" id="faceCaptureBox">
+              <div style="font-size:11px;font-weight:700;color:#6ee7b7;text-transform:uppercase;">2. Foto Wajah (Live)</div>
+              <div class="face-oval" id="facePreviewIcon">👤</div>
+              <div id="faceStatusText" style="font-size:11px;color:#94a3b8;margin-bottom:8px;">Belum diambil</div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnCaptureFace" style="width:100%;">
+                🤳 Ambil Foto Wajah
+              </button>
+            </div>
+          </div>
+
+          <!-- Auto-Filled OCR Biodata Fields -->
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12.5px;font-weight:800;color:var(--emerald-900);">3. Biodata Hasil Bacaan OCR (Dapat Dikonfirmasi)</span>
+            <span class="badge badge-slate" id="ocrStatusBadge">Menunggu Scan</span>
+          </div>
+
+          <div class="ocr-grid">
+            <div>
+              <label class="form-label" for="mNik">NIK / No. Identitas</label>
+              <input type="text" id="mNik" class="form-input" placeholder="Otomatis dari foto KTP..." />
+            </div>
+            <div>
+              <label class="form-label" for="mNama">Nama Lengkap</label>
+              <input type="text" id="mNama" class="form-input" placeholder="Otomatis dari foto KTP..." />
+            </div>
+            <div>
+              <label class="form-label" for="mTtl">Tempat, Tanggal Lahir</label>
+              <input type="text" id="mTtl" class="form-input" placeholder="Contoh: Surabaya, 14-05-1992" />
+            </div>
+            <div>
+              <label class="form-label" for="mKota">Kota / Daerah Asal</label>
+              <input type="text" id="mKota" class="form-input" placeholder="Contoh: Kota Surabaya" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="mAlamat">Alamat Lengkap (Sesuai Identitas)</label>
+            <input type="text" id="mAlamat" class="form-input" placeholder="Otomatis terisi dari pembacaan OCR identitas..." />
+          </div>
+
+          <div class="ocr-grid">
+            <div>
+              <label class="form-label" for="mKeperluan">Keperluan Singgah</label>
+              <select id="mKeperluan" class="form-select">
+                <option value="Menginap">Menginap (Bermalam)</option>
+                <option value="Istirahat Singkat">Istirahat Singkat &amp; Ibadah</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="mTujuan">Tujuan Perjalanan</label>
+              <input type="text" id="mTujuan" class="form-input" value="Blitar / Jalur Selatan" />
+            </div>
+          </div>
+
+          <div style="background:var(--emerald-50);border:1px solid var(--emerald-100);border-radius:10px;padding:10px 12px;font-size:11.5px;color:var(--emerald-900);margin-bottom:14px;">
+            🛡️ <strong>Privasi Terjaga:</strong> Foto KTP &amp; foto wajah disimpan terenkripsi dan hanya dapat diakses takmir berwenang untuk arsip layanan &amp; laporan keamanan.
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btnSimpanMusafir" style="width:100%;padding:12px;font-size:14px;">
+            ✓ Simpan Check-In Musafir ke Buku Tamu Digital
+          </button>
+        </div>
+
+        <!-- Right: Live Log & Reporting for Takmir -->
+        <div>
+          <div class="musafir-stats">
+            <div class="stat-mini">
+              <div class="stat-mini-label">Sedang Singgah / Menginap</div>
+              <div class="stat-mini-val" id="statMusafirAktif">2 Orang</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-label">Total Bulan Desember</div>
+              <div class="stat-mini-val" id="statMusafirBulan">142</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-label">Arsip Foto KTP &amp; Wajah</div>
+              <div class="stat-mini-val" style="color:var(--emerald-700);">100%</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Riwayat &amp; Data Musafir Singgah</h3>
+              <input type="text" id="searchMusafir" class="form-input" placeholder="Cari nama / kota..." style="max-width:200px;padding:6px 10px;font-size:12.5px;" />
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Musafir &amp; Identitas</th>
+                  <th>Keperluan &amp; Waktu</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="musafirTableBody">
+                <!-- Rendered by app.js -->
+              </tbody>
+            </table>
+
+            <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--slate-200);font-size:12px;color:var(--slate-500);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <span>Publikasi Web/TV hanya menampilkan total agregat (<strong>142 musafir/bulan</strong>).</span>
+              <span>Audit Log Akses: <strong>Aktif</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       MODAL: LAPORAN JUMAT OTOMATIS / E-RECEIPT
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h3 id="modalTitle">Judul Modal</h3>
+        <button class="btn btn-outline btn-sm" id="btnCloseModal">Tutup</button>
+      </div>
+      <div id="modalBody" style="font-size:13.5px;color:var(--slate-700);"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
