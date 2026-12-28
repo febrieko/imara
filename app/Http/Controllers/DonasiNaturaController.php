@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\DonasiNatura;
 use App\Models\Masjid;
 use App\Models\ProgramMasjid;
+use App\Support\CurrentMasjid;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -20,11 +21,7 @@ class DonasiNaturaController extends Controller
 
     private function currentMasjid(): Masjid
     {
-        if (auth()->check() && auth()->user()->masjid_id) {
-            return Masjid::findOrFail(auth()->user()->masjid_id);
-        }
-
-        return Masjid::where('slug', 'al-falah-gadang')->firstOrFail();
+        return CurrentMasjid::get();
     }
 
     public function index(Request $request): View

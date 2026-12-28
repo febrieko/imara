@@ -154,6 +154,13 @@
           <span class="nav-ico">📺</span> Display TV (16:9)
         </a>
 
+        @if (auth()->check() && auth()->user()->role === 'superadmin')
+          <div class="nav-label">Superadmin</div>
+          <a href="{{ route('takmir.tenant.index') }}" class="nav-item {{ request()->routeIs('takmir.tenant.*') ? 'active' : '' }}">
+            <span class="nav-ico">🌐</span> Kelola Tenant Masjid
+          </a>
+        @endif
+
         <div class="side-foot">
           <div class="me">
             <div class="avatar gold">{{ strtoupper(substr(auth()->user()->name ?? 'AS', 0, 2)) }}</div>

@@ -10,6 +10,7 @@ use App\Http\Controllers\MusafirController;
 use App\Http\Controllers\MustahikController;
 use App\Http\Controllers\ProgramMasjidController;
 use App\Http\Controllers\TakmirDashboardController;
+use App\Http\Controllers\TenantController;
 use App\Http\Controllers\UserManagementController;
 use App\Services\RoleNotificationService;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +45,13 @@ Route::middleware(['auth', 'role:superadmin,takmir,marbot'])
             ->middleware('role:superadmin,takmir')
             ->name('toggle-live');
         Route::get('/laporan-jumat', [TakmirDashboardController::class, 'laporanJumat'])->name('laporan-jumat');
+
+        // Superadmin Multi-Tenant (Tambah & Kelola Banyak Masjid dari Web)
+        Route::middleware('role:superadmin')->group(function () {
+            Route::get('/tenant', [TenantController::class, 'index'])->name('tenant.index');
+            Route::post('/tenant', [TenantController::class, 'store'])->name('tenant.store');
+            Route::post('/tenant/{id}/switch', [TenantController::class, 'switchActive'])->name('tenant.switch');
+        });
 
         // Master Kategori & Jenis Pengeluaran (Diatur Ketua Takmir sebelum dipakai di Transaksi)
         Route::middleware('role:superadmin,takmir')->group(function () {

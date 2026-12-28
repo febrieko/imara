@@ -14,6 +14,7 @@ use App\Models\Mustahik;
 use App\Models\PengurusMasjid;
 use App\Models\PosDana;
 use App\Models\Transaksi;
+use App\Support\CurrentMasjid;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -24,11 +25,7 @@ class TakmirDashboardController extends Controller
 {
     private function currentMasjid(): Masjid
     {
-        if (auth()->check() && auth()->user()->masjid_id) {
-            return Masjid::findOrFail(auth()->user()->masjid_id);
-        }
-
-        return Masjid::where('slug', 'al-falah-gadang')->firstOrFail();
+        return CurrentMasjid::get();
     }
 
     public function index(): View

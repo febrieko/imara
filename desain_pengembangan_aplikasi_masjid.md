@@ -123,7 +123,8 @@ Selain modul inti di atas, sistem telah dilengkapi modul operasional berikut aga
 
 | Nama Pengguna | Peran (`role`) | Email Login | Kata Sandi Awal | Hak Akses Utama |
 | :--- | :--- | :--- | :--- | :--- |
-| **H. Abdullah Syukur** | `takmir` | `takmir@masjidalfalahgadang.com` | `password123` | Akses penuh: Dashboard Keuangan 4 Pos, Koreksi Jurnal Pembalik, Master Data, Kategori, Program, Mustahik, Musafir 24J, Natura, Identitas Masjid & Akun. |
+| **Superadmin IMARA** | `superadmin` | `superadmin@imara.id` | `password123` | **Kelola Multi-Tenant:** Tambah masjid baru dari web, beralih kelola antar-masjid, serta seluruh akses takmir. |
+| **H. Abdullah Syukur** | `takmir` | `takmir@masjidalfalahgadang.com` | `password123` | Akses penuh masjidnya: Keuangan 4 Pos, Koreksi Jurnal Pembalik, Master Data, Kategori, Program, Mustahik, Musafir 24J, Natura, Identitas & Akun. |
 | **Pak Ahmad (Petugas 24 Jam)** | `marbot` | `marbot@masjidalfalahgadang.com` | `password123` | Operasional harian: Dashboard ringkas, Pencatatan **Musafir 24 Jam** (OCR KTP + Foto Wajah), dan **Donasi Natura**. |
 | **Ust. Dr. H. Ahmad Fauzi, M.Ag** | `khatib` | `khatib@masjidalfalahgadang.com` | `password123` | Akun peran Khatib / Imam (disiapkan untuk modul jadwal khutbah & kajian). |
 

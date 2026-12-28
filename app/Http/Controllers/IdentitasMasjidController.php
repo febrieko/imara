@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\DisplayConfig;
 use App\Models\Masjid;
 use App\Services\PublicUploadService;
+use App\Support\CurrentMasjid;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -14,11 +15,7 @@ class IdentitasMasjidController extends Controller
 {
     private function currentMasjid(): Masjid
     {
-        if (auth()->check() && auth()->user()->masjid_id) {
-            return Masjid::findOrFail(auth()->user()->masjid_id);
-        }
-
-        return Masjid::where('slug', 'al-falah-gadang')->firstOrFail();
+        return CurrentMasjid::get();
     }
 
     public function index(): View

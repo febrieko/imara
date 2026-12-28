@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Masjid;
 use App\Models\Mustahik;
 use App\Models\Transaksi;
+use App\Support\CurrentMasjid;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -27,11 +28,7 @@ class MustahikController extends Controller
 
     private function currentMasjid(): Masjid
     {
-        if (auth()->check() && auth()->user()->masjid_id) {
-            return Masjid::findOrFail(auth()->user()->masjid_id);
-        }
-
-        return Masjid::where('slug', 'al-falah-gadang')->firstOrFail();
+        return CurrentMasjid::get();
     }
 
     public function index(Request $request): View

@@ -7,6 +7,7 @@ use App\Models\Masjid;
 use App\Models\MasterUtilitas;
 use App\Models\PengurusMasjid;
 use App\Services\PublicUploadService;
+use App\Support\CurrentMasjid;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -15,11 +16,7 @@ class MasterDataController extends Controller
 {
     private function currentMasjid(): Masjid
     {
-        if (auth()->check() && auth()->user()->masjid_id) {
-            return Masjid::findOrFail(auth()->user()->masjid_id);
-        }
-
-        return Masjid::where('slug', 'al-falah-gadang')->firstOrFail();
+        return CurrentMasjid::get();
     }
 
     public function index(Request $request): View

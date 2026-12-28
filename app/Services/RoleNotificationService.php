@@ -8,6 +8,7 @@ use App\Models\DonasiNatura;
 use App\Models\MusafirKunjungan;
 use App\Models\Mustahik;
 use App\Models\User;
+use App\Support\CurrentMasjid;
 use Illuminate\Support\Facades\Cache;
 
 class RoleNotificationService
@@ -23,7 +24,7 @@ class RoleNotificationService
             return ['items' => [], 'unread_count' => 0, 'signature' => 'empty'];
         }
 
-        $masjidId = $user->masjid_id;
+        $masjidId = CurrentMasjid::id() ?? $user->masjid_id;
         $role = $user->role;
         $items = [];
 

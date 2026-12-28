@@ -37,6 +37,18 @@ class MasjidAlFalahSeeder extends Seeder
             ]
         );
 
+        User::firstOrCreate(
+            ['email' => 'superadmin@imara.id'],
+            [
+                'masjid_id' => $masjid->id,
+                'name' => 'Superadmin IMARA',
+                'no_hp' => '081200000000',
+                'role' => 'superadmin',
+                'is_active' => true,
+                'password' => Hash::make('password123'),
+            ]
+        );
+
         $takmir = User::firstOrCreate(
             ['email' => 'takmir@masjidalfalahgadang.com'],
             [

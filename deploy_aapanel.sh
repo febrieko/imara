@@ -25,3 +25,4 @@ chown -R www:www storage bootstrap/cache public/uploads
 chmod -R 775 storage bootstrap/cache public/uploads
 
 echo "✓ Deploy IMARA ke https://imara.mitrapedia.my.id selesai!"
+
