@@ -172,12 +172,12 @@
     </main>
 
     <section class="prayers" id="prayerStrip">
-      <div class="prayer-card" data-time="03:54"><div style="font-size:11.5px;font-weight:700;text-transform:uppercase;">Subuh</div><div style="font-size:23px;font-weight:800;">03:54</div></div>
-      <div class="prayer-card" data-time="05:14"><div style="font-size:11.5px;font-weight:700;text-transform:uppercase;">Syuruq</div><div style="font-size:23px;font-weight:800;">05:14</div></div>
-      <div class="prayer-card" data-time="11:36"><div style="font-size:11.5px;font-weight:700;text-transform:uppercase;">Dzuhur</div><div style="font-size:23px;font-weight:800;">11:36</div></div>
-      <div class="prayer-card" data-time="15:25"><div style="font-size:11.5px;font-weight:700;text-transform:uppercase;">Ashar</div><div style="font-size:23px;font-weight:800;">15:25</div></div>
-      <div class="prayer-card" data-time="17:51"><div style="font-size:11.5px;font-weight:700;text-transform:uppercase;">Maghrib</div><div style="font-size:23px;font-weight:800;">17:51</div></div>
-      <div class="prayer-card" data-time="19:06"><div style="font-size:11.5px;font-weight:700;text-transform:uppercase;">Isya</div><div style="font-size:23px;font-weight:800;">19:06</div></div>
+      @foreach ($prayerSummary['slots'] as $slot)
+        <div class="prayer-card {{ $slot['is_next'] ? 'next' : '' }}" data-time="{{ $slot['time'] }}">
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;">{{ $slot['name'] }}</div>
+          <div style="font-size:23px;font-weight:800;">{{ $slot['time'] }}</div>
+        </div>
+      @endforeach
     </section>
 
     <footer class="ticker">
@@ -212,28 +212,46 @@
     function pad(n) { return String(n).padStart(2, '0'); }
     function formatRp(n) { return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
 
-    // Live Clock & Next Prayer Countdown
-    const prayerSchedule = [
-      { name: 'Subuh', hh: 3, mm: 54 },
-      { name: 'Syuruq', hh: 5, mm: 14 },
-      { name: 'Dzuhur', hh: 11, mm: 36 },
-      { name: 'Ashar', hh: 15, mm: 25 },
-      { name: 'Maghrib', hh: 17, mm: 51 },
-      { name: 'Isya', hh: 19, mm: 6 }
-    ];
+    // Live Clock & Next Prayer Countdown (Dipaksa Zona WIB Asia/Jakarta)
+    const prayerSchedule = @json(
+      collect($prayerSummary['slots'])->map(fn ($s) => [
+        'name' => $s['name'],
+        'hh' => (int) substr($s['time'], 0, 2),
+        'mm' => (int) substr($s['time'], 3, 2),
+      ])->values()->all()
+    );
+
+    function getWibNow() {
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      const p = Object.fromEntries(fmt.formatToParts(now).map(x => [x.type, x.value]));
+      return {
+        hh: Number(p.hour === '24' ? 0 : p.hour),
+        mm: Number(p.minute),
+        ss: Number(p.second)
+      };
+    }
 
     function updateClock() {
-      const now = new Date();
-      document.getElementById('clockTime').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const wib = getWibNow();
+      document.getElementById('clockTime').textContent = `${pad(wib.hh)}:${pad(wib.mm)}:${pad(wib.ss)}`;
 
-      let next = prayerSchedule.find(p => p.hh * 60 + p.mm > now.getHours() * 60 + now.getMinutes());
-      let target = new Date(now);
-      if (!next) {
+      const nowSec = (wib.hh * 3600) + (wib.mm * 60) + wib.ss;
+      let next = prayerSchedule.find(p => (p.hh * 3600 + p.mm * 60) > nowSec);
+      let diff;
+      if (next) {
+        diff = (next.hh * 3600 + next.mm * 60) - nowSec;
+      } else {
         next = prayerSchedule[0];
-        target.setDate(target.getDate() + 1);
+        diff = (24 * 3600 - nowSec) + (next.hh * 3600 + next.mm * 60);
       }
-      target.setHours(next.hh, next.mm, 0, 0);
-      const diff = Math.max(0, Math.floor((target - now) / 1000));
+
       const h = Math.floor(diff / 3600);
       const m = Math.floor((diff % 3600) / 60);
       const s = diff % 60;

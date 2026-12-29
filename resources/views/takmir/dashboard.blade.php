@@ -49,13 +49,13 @@
           </svg>
           <div class="ring-txt">
             <div>
-              <b class="num" id="dashClock">{{ now()->format('H:i') }}</b>
+              <b class="num" id="dashClock">{{ now('Asia/Jakarta')->format('H:i') }}</b>
               <span>WIB</span>
             </div>
           </div>
         </div>
         <div>
-          <div class="eyebrow">Jadwal Sholat</div>
+          <div class="eyebrow">Jadwal Sholat (Kemenag RI)</div>
           <div style="font-family:var(--f-display);font-size:20px;font-weight:600;margin-top:2px;">{{ $masjid->kota }}</div>
           <div style="font-size:12px;color:var(--muted);margin-top:2px;">
             {{ $masjid->latitude ?? '-' }}, {{ $masjid->longitude ?? '-' }}
@@ -70,12 +70,12 @@
       </div>
 
       <div class="prayer-list">
-        <div class="p-slot"><div class="n">Subuh</div><div class="t num">03:54</div></div>
-        <div class="p-slot"><div class="n">Syuruq</div><div class="t num">05:14</div></div>
-        <div class="p-slot"><div class="n">Dzuhur</div><div class="t num">11:36</div></div>
-        <div class="p-slot"><div class="n">Ashar</div><div class="t num">15:25</div></div>
-        <div class="p-slot"><div class="n">Maghrib</div><div class="t num">17:51</div></div>
-        <div class="p-slot next"><div class="n">Isya</div><div class="t num">19:06</div></div>
+        @foreach ($prayerSummary['slots'] ?? [] as $slot)
+          <div class="p-slot {{ $slot['is_next'] ? 'next' : '' }}">
+            <div class="n">{{ $slot['name'] }}</div>
+            <div class="t num">{{ $slot['time'] }}</div>
+          </div>
+        @endforeach
       </div>
     </div>
   </div>

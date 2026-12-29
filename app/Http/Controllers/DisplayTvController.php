@@ -6,6 +6,7 @@ use App\Models\DisplayConfig;
 use App\Models\Masjid;
 use App\Models\MusafirKunjungan;
 use App\Models\PosDana;
+use App\Services\PrayerTimeService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -24,7 +25,9 @@ class DisplayTvController extends Controller
             ->whereMonth('check_in_at', now()->month)
             ->count();
 
-        return view('display.tv', compact('masjid', 'config', 'posDanas', 'musafirBulanIni'));
+        $prayerSummary = app(PrayerTimeService::class)->forMasjid($masjid);
+
+        return view('display.tv', compact('masjid', 'config', 'posDanas', 'musafirBulanIni', 'prayerSummary'));
     }
 
     public function state(Request $request, string $slug): JsonResponse

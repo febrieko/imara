@@ -211,8 +211,10 @@
           <div class="prayer-chip">
             <div class="dot">🕌</div>
             <div class="txt">
-              <div style="font-size:11px;color:var(--muted);font-weight:700;" id="topNextPrayerLabel">Jadwal Sholat</div>
-              <div style="font-size:12.5px;font-weight:800;" class="num" id="topClockNow">{{ now()->format('H:i') }} WIB</div>
+              <div style="font-size:11px;color:var(--muted);font-weight:700;" id="topNextPrayerLabel">
+                Menuju {{ $prayerSummary['next_name'] ?? 'Sholat' }} · {{ $prayerSummary['next_time'] ?? '' }}
+              </div>
+              <div style="font-size:12.5px;font-weight:800;" class="num" id="topClockNow">{{ now('Asia/Jakarta')->format('H:i') }} WIB</div>
             </div>
           </div>
 
@@ -319,14 +321,32 @@
         });
       }
 
-      function tickTopClock() {
-        const el = document.getElementById('topClockNow');
-        if (!el) return;
+      function getWibParts() {
         const now = new Date();
-        el.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' WIB';
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        });
+        const parts = Object.fromEntries(fmt.formatToParts(now).map(p => [p.type, p.value]));
+        return {
+          h: parts.hour === '24' ? '00' : parts.hour,
+          m: parts.minute,
+          s: parts.second
+        };
+      }
+
+      function tickTopClock() {
+        const { h, m } = getWibParts();
+        const el = document.getElementById('topClockNow');
+        if (el) el.textContent = h + ':' + m + ' WIB';
+        const dashClock = document.getElementById('dashClock');
+        if (dashClock) dashClock.textContent = h + ':' + m;
       }
       tickTopClock();
-      setInterval(tickTopClock, 10000);
+      setInterval(tickTopClock, 5000);
 
       const btnNotif = document.getElementById('btnNotif');
       const notifPop = document.getElementById('notifPop');
