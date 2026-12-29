@@ -213,13 +213,7 @@
     function formatRp(n) { return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
 
     // Live Clock & Next Prayer Countdown (Dipaksa Zona WIB Asia/Jakarta)
-    const prayerSchedule = @json(
-      collect($prayerSummary['slots'])->map(fn ($s) => [
-        'name' => $s['name'],
-        'hh' => (int) substr($s['time'], 0, 2),
-        'mm' => (int) substr($s['time'], 3, 2),
-      ])->values()->all()
-    );
+    const prayerSchedule = @json($prayerScheduleJs);
 
     function getWibNow() {
       const now = new Date();

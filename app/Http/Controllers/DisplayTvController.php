@@ -26,8 +26,13 @@ class DisplayTvController extends Controller
             ->count();
 
         $prayerSummary = app(PrayerTimeService::class)->forMasjid($masjid);
+        $prayerScheduleJs = collect($prayerSummary['slots'])->map(fn ($s) => [
+            'name' => $s['name'],
+            'hh' => (int) substr($s['time'], 0, 2),
+            'mm' => (int) substr($s['time'], 3, 2),
+        ])->values()->all();
 
-        return view('display.tv', compact('masjid', 'config', 'posDanas', 'musafirBulanIni', 'prayerSummary'));
+        return view('display.tv', compact('masjid', 'config', 'posDanas', 'musafirBulanIni', 'prayerSummary', 'prayerScheduleJs'));
     }
 
     public function state(Request $request, string $slug): JsonResponse
