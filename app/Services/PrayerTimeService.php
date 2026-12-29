@@ -34,8 +34,8 @@ class PrayerTimeService
 
         $fajr = $dhuhrHour - $this->hourAngle(20.0, $lat, $decl);
         $sunrise = $dhuhrHour - $this->hourAngle(0.833, $lat, $decl);
-        $asrAngle = -rad2deg(atan(1.0 + tan(deg2rad(abs($lat - $decl)))));
-        $asr = $dhuhrHour + $this->hourAngle(-$asrAngle, $lat, $decl);
+        $asrAlt = rad2deg(atan(1.0 / (1.0 + tan(deg2rad(abs($lat - $decl))))));
+        $asr = $dhuhrHour + $this->hourAngle(-$asrAlt, $lat, $decl);
         $maghrib = $dhuhrHour + $this->hourAngle(0.833, $lat, $decl);
         $isha = $dhuhrHour + $this->hourAngle(18.0, $lat, $decl);
 
